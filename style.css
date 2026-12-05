@@ -171,3 +171,28 @@ nav.aurora-nav .links a[data-nav="gallery"]{--nav-color:#67e8f9;--nav-glow:#06b6
 #ask-sourav .ask-note-premium a{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:3px 12px;font-size:11px;font-weight:700;color:#e0e7ff;text-decoration:underline;text-underline-offset:3px;border-radius:6px}
 #ask-sourav .ask-note-premium a:hover{background:#ffffff15;color:#fff}
 #ask-sourav .ask-note-premium a:focus-visible{outline:2px solid #67e8f9;outline-offset:2px}
+
+/* Aurora academic assistant welcome card */
+#ask-sourav .ask-log .ask-welcome-aurora{box-sizing:border-box;align-self:stretch;width:100%;max-width:100%;padding:14px;border:1px solid #818cf877;border-radius:15px;background:radial-gradient(ellipse at 0 0,#302654,#10152e 65%,#123449);color:#e0e7ff;box-shadow:0 5px 18px #312e8122;line-height:1.5;overflow-wrap:anywhere;animation:sb-ai-welcome-in .45s ease-out both}
+#ask-sourav .ask-welcome-head{display:flex;align-items:center;gap:10px}
+#ask-sourav .ask-welcome-head img{width:46px;height:46px;flex:none;border-radius:12px;box-shadow:0 0 16px #a78bfa44}
+#ask-sourav .ask-welcome-head>div{min-width:0}
+#ask-sourav .ask-welcome-title{display:block;color:#ddd6fe;font-size:clamp(15px,4vw,19px);font-weight:800;line-height:1.3}
+#ask-sourav .ask-welcome-ready{display:flex;align-items:center;gap:5px;margin-top:5px;color:#86efac;font-size:10px;font-weight:650}
+#ask-sourav .ask-welcome-ready>span{width:6px;height:6px;border-radius:50%;background:#4ade80;flex:none;box-shadow:0 0 9px #4ade8088}
+#ask-sourav .ask-welcome-line{height:3px;margin:12px 0;border-radius:4px;background:linear-gradient(90deg,#60a5fa,#c084fc,#f472b6,#22d3ee,#60a5fa);background-size:200% 100%;animation:sb-ai-welcome-flow 8s linear infinite}
+#ask-sourav .ask-welcome-aurora p{margin:8px 0;font-size:12px;color:#e0e7ff;line-height:1.6}
+#ask-sourav .ask-welcome-aurora .ask-welcome-intro{color:#a5f3fc;font-weight:750}
+#ask-sourav .ask-welcome-description strong{font-weight:800}
+#ask-sourav .ask-welcome-description .ask-welcome-education{color:#93c5fd}
+#ask-sourav .ask-welcome-description .ask-welcome-research{color:#d8b4fe}
+#ask-sourav .ask-welcome-description .ask-welcome-teaching{color:#86efac}
+#ask-sourav .ask-welcome-description .ask-welcome-awards{color:#fcd34d}
+#ask-sourav .ask-welcome-prompt{display:flex;flex-direction:column;gap:5px;margin-top:12px;padding:10px;border:1px solid #c4b5fd30;border-radius:10px;background:#ffffff0c;font-size:12px}
+#ask-sourav .ask-welcome-prompt span{color:#f9a8d4;font-weight:650}
+#ask-sourav .ask-welcome-prompt strong{color:#fff;font-weight:800}
+#ask-sourav .ask-welcome-source{display:block;color:#a5f3fc;font-size:10px;margin-top:10px}
+@keyframes sb-ai-welcome-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes sb-ai-welcome-flow{to{background-position:200% 0}}
+@media(max-width:380px){#ask-sourav .ask-log .ask-welcome-aurora{padding:10px}#ask-sourav .ask-welcome-head img{width:38px;height:38px}#ask-sourav .ask-welcome-head{gap:8px}#ask-sourav .ask-welcome-title{font-size:15px}}
+@media(prefers-reduced-motion:reduce){#ask-sourav .ask-log .ask-welcome-aurora,#ask-sourav .ask-welcome-line{animation:none!important}}
