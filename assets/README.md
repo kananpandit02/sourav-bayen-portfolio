@@ -1,0 +1,1 @@
+Upload profile.jpg, home-banner.jpg and academic-banner.jpg here. Use landscape banners around 1920 × 600 px. Missing images are handled by fallback styles.
