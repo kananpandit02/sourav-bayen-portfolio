@@ -140,3 +140,9 @@ nav.aurora-nav .links a[data-nav="gallery"]{--nav-color:#67e8f9;--nav-glow:#06b6
 @keyframes sb-portrait-aurora{0%,100%{background-position:0 0,0% 50%;box-shadow:0 0 24px #38bdf844}50%{background-position:0 0,100% 50%;box-shadow:0 0 35px #c084fc66}}
 @media(max-width:600px){.banner.home .hero-identity{justify-content:center;gap:9px;letter-spacing:.11em;font-size:10px}.hero-identity img{width:38px;height:38px}.banner.home .hero-copy h1{overflow-wrap:normal}.banner.home .hero-portrait{margin-inline:auto}}
 @media(prefers-reduced-motion:reduce){.banner.home .hero-portrait{animation:none!important}}
+
+/* Colourful mathematical footer signature */
+.site-footer .footer-bottom p:last-child{font-size:clamp(14px,2.2vw,18px);font-weight:800;letter-spacing:.035em;color:#c4b5fd;background:linear-gradient(90deg,#67e8f9,#93c5fd,#c4b5fd,#f9a8d4,#fcd34d,#67e8f9);background-size:200% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:sb-footer-signature 8s linear infinite;margin-top:10px;text-align:center}
+@keyframes sb-footer-signature{to{background-position:200% 0}}
+@media(prefers-reduced-motion:reduce){.site-footer .footer-bottom p:last-child{animation:none}}
+@media(forced-colors:active){.site-footer .footer-bottom p:last-child{background:none;color:CanvasText;-webkit-text-fill-color:currentColor}}
