@@ -9,6 +9,24 @@ function setTheme(t){document.documentElement.dataset.theme=t;theme.textContent=
 setTheme(store.get("sb-theme")==="dark"?"dark":"light");theme.onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");tools.append(theme);
 const lang=document.createElement("select");lang.className="portfolio-language";lang.setAttribute("aria-label","Translate website");for(const [v,t] of [["en","English"],["bn","বাংলা"],["hi","हिन्दी"]]){const o=document.createElement("option");o.value=v;o.textContent=t;lang.append(o)}
 lang.addEventListener("change",()=>{if(lang.value!=="en"){const u=new URL("https://translate.google.com/translate");u.searchParams.set("sl","en");u.searchParams.set("tl",lang.value);u.searchParams.set("u",location.href.split("#")[0]);window.open(u.href,"_blank","noopener,noreferrer");lang.value="en"}});tools.append(lang);nav.insertBefore(tools,nav.querySelector(".links"));
+
+/* One device-clock source, two synchronized Indian Standard Time displays. */
+if(!document.querySelector(".sb-clock-strip")){
+const dateFormat=new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const timeFormat=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h12"});
+const bar=document.createElement("div");bar.className="sb-clock-strip";bar.setAttribute("aria-label","Current date and time in India");bar.innerHTML='<div class="sb-clock-date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 10h18"/></svg><time data-sb-date></time></div><div class="sb-clock-strip-time"><span class="sb-clock-live" aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><time data-sb-time></time><span class="sb-clock-zone">IST</span></div>';
+nav.before(bar);
+const bottom=document.querySelector(".footer-bottom");
+let card=null;
+if(bottom){card=document.createElement("section");card.className="sb-footer-clock";card.setAttribute("aria-labelledby","sb-clock-title");card.innerHTML='<div class="sb-clock-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2M12 2v2m10 8h-2M12 20v2M2 12h2"/></svg></div><h3 id="sb-clock-title">Live Date &amp; Time</h3><time class="sb-digital-clock"><span class="sb-clock-cell" data-sb-hour></span><span class="sb-clock-colon" aria-hidden="true">:</span><span class="sb-clock-cell" data-sb-minute></span><span class="sb-clock-colon" aria-hidden="true">:</span><span class="sb-clock-cell" data-sb-second></span><span class="sb-clock-period" data-sb-period></span></time><time class="sb-footer-date" data-sb-date></time><p class="sb-clock-caption">Indian Standard Time · UTC+05:30</p><small><span class="sb-clock-live" aria-hidden="true"></span> Live · Updated every second</small>';bottom.before(card)}
+const dates=[bar.querySelector("[data-sb-date]"),...(card?[card.querySelector("[data-sb-date]")]:[])];
+const digital=card?.querySelector(".sb-digital-clock"),stripTime=bar.querySelector("[data-sb-time]");
+const parts=card?["hour","minute","second","period"].map(k=>card.querySelector("[data-sb-"+k+"]")):[];
+const isoDateFormat=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"});
+function updateClock(){const now=new Date(),p=Object.fromEntries(timeFormat.formatToParts(now).map(x=>[x.type,x.value])),d=Object.fromEntries(isoDateFormat.formatToParts(now).map(x=>[x.type,x.value])),dateISO=d.year+"-"+d.month+"-"+d.day,period=p.dayPeriod.toUpperCase(),hh=p.hour.padStart(2,"0"),label=hh+":"+p.minute+":"+p.second+" "+period,iso=now.toISOString();dates.forEach(el=>{el.textContent=dateFormat.format(now);el.dateTime=dateISO});stripTime.textContent=label;stripTime.dateTime=iso;if(digital){digital.dateTime=iso;digital.setAttribute("aria-label",label+" Indian Standard Time");[hh,p.minute,p.second,period].forEach((v,i)=>{if(parts[i].textContent!==v)parts[i].textContent=v})}}
+updateClock();setInterval(updateClock,1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updateClock()});
+}
+
 const footer=document.querySelector(".footer-bottom");
 if(footer&&!document.querySelector(".portfolio-global-counter")){
 const panel=document.createElement("section");panel.className="portfolio-global-counter";panel.setAttribute("aria-labelledby","global-visits-title");
