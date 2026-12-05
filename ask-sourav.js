@@ -130,5 +130,48 @@ const root=document.createElement("div");root.id="ask-sourav";root.innerHTML='<b
 const launch=root.querySelector(".ask-launch"),panel=root.querySelector(".ask-panel"),input=root.querySelector("input"),log=root.querySelector(".ask-log"),suggestions=root.querySelector(".ask-suggestions");
 function open(){panel.hidden=false;launch.setAttribute("aria-expanded","true");input.focus()}function close(){panel.hidden=true;launch.setAttribute("aria-expanded","false");launch.focus()}launch.addEventListener("click",()=>panel.hidden?open():close());root.querySelector(".ask-close").addEventListener("click",close);root.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)close()});
 function message(text,kind){const el=document.createElement("div");el.className="ask-message "+kind;el.textContent=text;log.append(el);return el}
-function answer(q){q=q.trim();if(!q)return;message(q,"user");const normalized=q.toLowerCase().trim().replace(/[!?.,]+$/g,"").trim();let casual=null;if(/^(hi+|hey+|hello+|hiya|hii+|good morning|good afternoon|good evening)( sourav( ai)?)?$/.test(normalized))casual="Hello! 👋 I’m Sourav AI, your academic knowledge assistant. You can ask me about Sourav’s education, teaching, research, achievements or technical skills. How can I help you today?";else if(/^(thanks|thank you|thanks a lot|thank you so much|thx|ty)( sourav( ai)?)?$/.test(normalized))casual="You’re welcome! 😊 Feel free to ask anything else about Sourav’s academic profile.";else if(/^(bye|goodbye|see you|good night|take care)$/.test(normalized))casual="Goodbye! 👋 Thanks for exploring Sourav’s portfolio.";else if(/^(how are you|how are you doing|what can you do|help|who are you|what are you)$/.test(normalized))casual="I’m Sourav AI, a CV-based academic assistant. I can help you explore Sourav’s qualifications, teaching roles, research projects, exam ranks and skills.";if(casual){message(casual,"bot");input.value="";log.scrollTop=log.scrollHeight;return}const result=resolveQuestion(q),hits=result.hits,el=message(result.reset?"Of course! Let’s start again. What would you like to know?":hits.length?"Here’s what Sourav’s CV says:":fallbackText,"bot");if(result.missing.length&&hits.length){const p=document.createElement("p");p.textContent="I’m sorry, the CV does not specify: "+result.missing.join("; ")+". Please contact Sourav for those details.";el.append(p)}if(!hits.length&&!result.reset){const link=document.createElement("a");link.href="mailto:bayensourav60@gmail.com";link.textContent="Contact Sourav by email";link.className="ask-cite";el.append(link)}for(const hit of hits){const p=document.createElement("p");p.textContent=hit.text;el.append(p);const cite=document.createElement("a");cite.href="CV.pdf#page=1";cite.target="_blank";cite.rel="noopener noreferrer";cite.className="ask-cite";cite.textContent="📄 Source: CV, p. 1 — "+hit.section;el.append(cite)}input.value="";log.scrollTop=log.scrollHeight}
+
+function answerNode(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+function answerTheme(hit){
+const id=hit.id;
+if(id===16||hit.section==="Contact header")return ["contact","✉","Contact details"];
+if(id===12||id===13||hit.section==="Achievements")return ["award","🏆","Academic achievement"];
+if([3,4,5,6,7].includes(id)||hit.section==="Education")return ["education","🎓","Academic qualification"];
+if([8,9].includes(id))return ["research","🔬","Research experience"];
+if([1,2,10].includes(id))return ["teaching","📚","Teaching experience"];
+if(id===11)return ["coursework","∑","Relevant coursework"];
+if([14,15].includes(id))return ["skills","⌘","Technical & professional skills"];
+return ["profile","✦",hit.section];
+}
+function highlightAnswer(node,text){
+const re=/(?:\b(?:All India Rank|AIR)\s*\(?AIR\)?\s*:?\s*\d+\b|\b(?:CGPA:\s*\d+(?:\.\d+)?|\d+(?:\.\d+)?\s*CGPA|\d+(?:\.\d+)?%|\d+(?:\.\d+)?\s*(?:lakh|K)\s*(?:subscribers)?\b)|\b(?:202[0-9]|201[0-9])(?:[–-](?:202[0-9]|201[0-9]))?\b)/gi;
+let pos=0;for(const m of text.matchAll(re)){node.append(document.createTextNode(text.slice(pos,m.index)),answerNode("strong","ask-fact",m[0]));pos=m.index+m[0].length}node.append(document.createTextNode(text.slice(pos)));
+}
+function actionLink(label,href,cls){const a=answerNode("a",cls||"ask-card-action",label);a.href=href;return a}
+function renderHit(parent,hit,i){
+const [theme,symbol,label]=answerTheme(hit),card=answerNode("article","ask-answer-card");card.dataset.theme=theme;card.style.setProperty("--answer-index",String(Math.min(i,8)));
+const head=answerNode("div","ask-answer-heading");const icon=answerNode("span","ask-answer-icon",symbol);icon.setAttribute("aria-hidden","true");head.append(icon,answerNode("strong","ask-answer-category",label));card.append(head);
+const body=answerNode("div","ask-answer-content");highlightAnswer(body,hit.text);card.append(body);
+if(theme==="contact"){
+const actions=answerNode("div","ask-card-actions");
+const phone=hit.text.match(/\+91\s+\d{10}\b/);if(phone){actions.append(actionLink("☎ Call","tel:"+phone[0].replace(/\s/g,"")));const copy=answerNode("button","ask-card-action","Copy number");copy.type="button";copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(phone[0]);copy.textContent="Copied ✓"}catch{copy.textContent="Select number above to copy"}});actions.append(copy)}
+for(const email of hit.text.matchAll(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi)){actions.append(actionLink("✉ Email "+email[0],"mailto:"+email[0]))}
+if(actions.childElementCount)card.append(actions);
+}
+const cite=actionLink("📄 CV · Page 1 — "+hit.section+" ↗","CV.pdf#page=1","ask-cite ask-card-source");cite.target="_blank";cite.rel="noopener noreferrer";card.append(cite);parent.append(card)
+}
+function renderAnswer(result){
+const hits=result.hits,el=message("","bot");
+el.classList.add("ask-rich-answer");
+const heading=answerNode("div","ask-reply-heading");heading.append(answerNode("span","ask-reply-orb","∑"),answerNode("strong","ask-reply-name","Sourav AI"));el.append(heading);
+const intro=answerNode("p","ask-reply-intro",result.reset?"Of course! Let’s start again. What would you like to know?":hits.length?"Here’s what Sourav’s CV says:":fallbackText);el.append(intro);
+if(hits.length){
+const stack=answerNode("div","ask-answer-stack");hits.forEach((hit,i)=>renderHit(stack,hit,i));el.append(stack);
+if(result.missing.length){const note=answerNode("div","ask-answer-notice");note.append(answerNode("strong","", "Some details are not specified"),answerNode("p","","I’m sorry, the CV does not specify: "+result.missing.join("; ")+". Please contact Sourav for those details."),actionLink("✉ Contact Sourav","mailto:bayensourav60@gmail.com"));el.append(note)}
+const tools=answerNode("div","ask-answer-tools"),copy=answerNode("button","ask-copy-answer","⧉ Copy answer");copy.type="button";copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(hits.map(h=>h.text+"\nSource: CV, page 1 — "+h.section).join("\n\n"));copy.textContent="Copied ✓"}catch{copy.textContent="Copy unavailable"}});const cv=actionLink("View original CV ↗","cv.html","ask-open-cv");tools.append(copy,cv);el.append(tools);
+}else if(!result.reset){el.classList.add("ask-empty-answer");el.append(actionLink("✉ Contact Sourav by email","mailto:bayensourav60@gmail.com"))}
+return el;
+}
+
+function answer(q){q=q.trim();if(!q)return;message(q,"user");const normalized=q.toLowerCase().trim().replace(/[!?.,]+$/g,"").trim();let casual=null;if(/^(hi+|hey+|hello+|hiya|hii+|good morning|good afternoon|good evening)( sourav( ai)?)?$/.test(normalized))casual="Hello! 👋 I’m Sourav AI, your academic knowledge assistant. You can ask me about Sourav’s education, teaching, research, achievements or technical skills. How can I help you today?";else if(/^(thanks|thank you|thanks a lot|thank you so much|thx|ty)( sourav( ai)?)?$/.test(normalized))casual="You’re welcome! 😊 Feel free to ask anything else about Sourav’s academic profile.";else if(/^(bye|goodbye|see you|good night|take care)$/.test(normalized))casual="Goodbye! 👋 Thanks for exploring Sourav’s portfolio.";else if(/^(how are you|how are you doing|what can you do|help|who are you|what are you)$/.test(normalized))casual="I’m Sourav AI, a CV-based academic assistant. I can help you explore Sourav’s qualifications, teaching roles, research projects, exam ranks and skills.";if(casual){message(casual,"bot");input.value="";log.scrollTop=log.scrollHeight;return}const result=resolveQuestion(q);renderAnswer(result);input.value="";log.scrollTop=log.scrollHeight}
 for(const [label,q,theme] of [["🎓 Education","What is his education?","education"],["🔬 Research","What are his research projects?","research"],["📚 Teaching","What are his teaching roles?","teaching"],["🏆 Achievements","What are his achievements?","awards"]]){const b=document.createElement("button");b.type="button";b.textContent=label;b.dataset.topic=theme;b.setAttribute("aria-label",q);b.addEventListener("click",()=>answer(q));suggestions.append(b)}root.querySelector("form").addEventListener("submit",e=>{e.preventDefault();answer(input.value)});})();
