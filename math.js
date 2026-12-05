@@ -4,7 +4,7 @@
 (()=>{const nav=document.querySelector('nav'),links=nav?.querySelector('.links'),brand=nav?.querySelector('.brand');if(!links||!brand)return;
 const header=nav.closest('.banner');if(header&&header.parentNode)header.parentNode.insertBefore(nav,header);
 nav.classList.add('aurora-nav');nav.setAttribute('aria-label','Primary navigation');
-brand.innerHTML='<span class="aurora-brand-icon" aria-hidden="true">∑</span><span class="aurora-brand-copy"><span class="aurora-brand-name">Sourav Bayen</span><span class="aurora-brand-sub">Academic Portfolio</span></span>';
+brand.innerHTML='<span class="aurora-brand-icon" aria-hidden="true"><img src="assets/sb-aurora.svg" alt="" width="42" height="42"></span><span class="aurora-brand-copy"><span class="aurora-brand-name">Sourav Bayen</span><span class="aurora-brand-sub">Academic Portfolio</span></span>';
 const icons={
 home:['Home','<path d="m3 10 9-7 9 7v10h-6v-6H9v6H3Z"/>'],
 education:['Education','<path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11v5c3 3 9 3 12 0v-5m4-2v7"/>'],
