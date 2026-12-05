@@ -98,3 +98,6 @@ nav.aurora-nav .menu-toggle{display:none}
 @keyframes aurora-menu-in{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){nav.aurora-nav:after,nav.aurora-nav .links{animation:none!important}nav.aurora-nav .links a,.aurora-menu-bars i{transition:none!important}}
 @media print{nav.aurora-nav{display:none!important}}
+
+/* Shared S Sigma B Aurora brand artwork */
+.aurora-brand-icon,.ask-launch-orb,.ask-orb,.ask-reply-orb{padding:0;overflow:hidden;background:transparent}.aurora-brand-icon img,.ask-launch-orb img,.ask-orb img,.ask-reply-orb img{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit;max-width:none}.aurora-brand-icon{border-radius:10px}.ask-launch-orb,.ask-orb{border-radius:12px}.ask-reply-orb{border-radius:7px}
