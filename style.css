@@ -625,3 +625,19 @@ nav.aurora-nav .links a.sba-nav-link{color:#f7d997;background:#f5ce8314;border-c
 @media(max-width:360px){.sba-credits{grid-template-columns:1fr}.sba-brand{gap:9px}.sb-academy-promo{padding:15px}.sba-features>div{padding:7px}}
 @keyframes sba-shimmer{to{background-position:200% center}}@keyframes sba-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes sba-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @media(prefers-reduced-motion:reduce){.sb-academy-promo *{animation:none!important;transition:none!important}}
+
+
+/* Academy signature navigation CTA */
+nav.aurora-nav .links a.sba-nav-link{isolation:isolate;overflow:hidden;flex:none;min-height:44px;padding:5px 10px;border:1px solid transparent;border-radius:12px;background:linear-gradient(115deg,#22204c,#392260) padding-box,linear-gradient(110deg,#67e8f9,#a78bfa,#f5ce83) border-box;color:#fff;box-shadow:0 3px 16px #a78bfa38;gap:7px;font-weight:750}
+nav.aurora-nav .links a.sba-nav-link:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 25%,#ffffff20 48%,transparent 70%);transform:translateX(-120%);animation:sba-nav-sweep 6s ease-in-out infinite;pointer-events:none}
+nav.aurora-nav .links a.sba-nav-link .aurora-nav-icon{display:grid;place-items:center;flex:none;width:27px;height:27px;border-radius:8px;background:linear-gradient(135deg,#0891b2,#6366f1 45%,#9333ea 70%,#db2777);color:white;box-shadow:0 2px 8px #a78bfa44}
+nav.aurora-nav .links a.sba-nav-link .aurora-nav-icon svg{width:17px;height:17px;stroke:currentColor}
+nav.aurora-nav .links a.sba-nav-link>span:last-child{display:flex;flex-direction:column;align-items:flex-start;gap:3px;line-height:1.05;font-size:12px;white-space:nowrap}
+nav.aurora-nav .links a.sba-nav-link small{display:block;color:#f5ce83;font-size:8px;letter-spacing:.13em;font-weight:800}
+nav.aurora-nav .links a.sba-nav-link small:before{content:"✦ COMING "}
+nav.aurora-nav .links a.sba-nav-link:hover{background:linear-gradient(115deg,#30245e,#4b286e) padding-box,linear-gradient(110deg,#67e8f9,#c4b5fd,#f5ce83) border-box;border-color:transparent;box-shadow:0 4px 20px #a78bfa65;transform:translateY(-1px)}
+nav.aurora-nav .links a.sba-nav-link:focus-visible{outline:2px solid #f5ce83;outline-offset:3px}
+@keyframes sba-nav-sweep{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+@media(min-width:1121px) and (max-width:1350px){nav.aurora-nav .links a.sba-nav-link{padding-inline:6px;gap:4px}nav.aurora-nav .links a.sba-nav-link>span:last-child{font-size:11px}nav.aurora-nav .links a.sba-nav-link .aurora-nav-icon{width:23px;height:23px}}
+@media(max-width:1120px){nav.aurora-nav .links a.sba-nav-link{grid-column:1/-1;justify-content:center;min-height:48px}}
+@media(prefers-reduced-motion:reduce){nav.aurora-nav .links a.sba-nav-link:before{animation:none!important}}
