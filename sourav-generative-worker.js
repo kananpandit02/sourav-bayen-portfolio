@@ -7,7 +7,7 @@ if(!loading)loading=(async()=>{
 const {pipeline,env}=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1");
 env.allowLocalModels=false;env.useBrowserCache=true;
 if(env.backends?.onnx?.wasm){env.backends.onnx.wasm.numThreads=1;env.backends.onnx.wasm.proxy=false}
-return pipeline("text-generation","onnx-community/Qwen3-0.6B-ONNX",{device:"wasm",dtype:"q4",revision:"79346d3",progress_callback:p=>{if(p.status==="progress"&&Number.isFinite(p.progress))self.postMessage({id,type:"progress",progress:Math.round(p.progress)})}});
+return pipeline("text-generation","onnx-community/Qwen3-0.6B-ONNX",{device:"wasm",dtype:"q4",revision:"79346d370dfae34801d26993fda9ae2372900fd0",progress_callback:p=>{if(p.status==="progress"&&Number.isFinite(p.progress))self.postMessage({id,type:"progress",progress:Math.round(p.progress)})}});
 })();return loading}
 async function classify(pipe,q,allowed){
 const options=allowed.map(k=>k+": "+routing.questions[routing.keys.indexOf(k)]).join("\n");
