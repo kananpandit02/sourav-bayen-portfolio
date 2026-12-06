@@ -110,13 +110,39 @@ const phone=hit.text.match(/\+91\s+\d{10}\b/);if(phone){actions.append(actionLin
 for(const email of hit.text.matchAll(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi)){actions.append(actionLink("✉ Email "+email[0],"mailto:"+email[0]))}
 if(actions.childElementCount)card.append(actions);
 }
-const cite=actionLink("📄 CV · Page 1 — "+hit.section+" ↗","CV.pdf#page=1","ask-cite ask-card-source");cite.target="_blank";cite.rel="noopener noreferrer";card.append(cite);parent.append(card)
+const cite=actionLink("Source · "+hit.section+" ↗","CV.pdf#page=1","ask-cite ask-card-source");cite.target="_blank";cite.rel="noopener noreferrer";card.append(cite);parent.append(card)
 }
-function renderAnswer(result){
+function replyPresentation(result,q){
+const hits=result.hits||[],query=q.toLowerCase();
+if(result.reset)return ["profile","✦","A fresh start","What would you like to explore?"];
+if(result.casual){
+if(/^(thanks|thank you|thx|ty)/i.test(q.trim()))return ["thanks","♡","You’re welcome!","Feel free to explore more of Sourav’s academic journey."];
+if(/^(bye|goodbye|see you|good night|take care)/i.test(q.trim()))return ["farewell","✦","See you again!","Thanks for visiting Sourav’s portfolio."];
+if(/^(hi+|hey+|hello+|hiya|hii+|good morning|good afternoon|good evening)\b/i.test(q.trim()))return ["greeting","👋","Hello! Great to see you.","Explore Sourav’s academic journey. What would you like to know?"];
+return ["profile","✦","Meet Sourav AI",result.casual];
+}
+if(!hits.length)return ["fallback","?","Let’s clarify that","I couldn’t find that information in Sourav’s academic CV. You can ask about his academic profile or contact him directly."];
+const themes=[...new Set(hits.map(h=>answerTheme(h)[0]))];
+if(themes.length>1)return ["profile","✦","Your academic overview","Explore the relevant details below."];
+const theme=themes[0];
+const heads={contact:["🤝","Let’s connect!","You can reach Sourav using the contact details below."],education:["🎓","Academic qualifications","Explore Sourav’s educational background."],research:["🔬","Research journey","Explore Sourav’s documented research experience."],teaching:["📚","Teaching experience","Explore Sourav’s mathematics teaching roles."],award:["🏆","Academic achievements","Discover Sourav’s documented examination achievements."],skills:["⌘","Technical & professional skills","Explore Sourav’s listed skills."],coursework:["∑","Academic coursework","Explore the subjects listed in his academic profile."],profile:["✦","Academic profile","Get to know Sourav’s academic background."]};
+let [symbol,title,description]=heads[theme]||heads.profile;
+if(theme==="contact"&&hits.every(h=>!h.text.includes("Phone:"))){title=/email|mail/.test(query)?"Email details":/phone|mobile|number/.test(query)?"Phone details":title;description="Here are the requested contact details."}
+if(theme==="education"&&hits.every(h=>/ — score:/.test(h.text))){title="Academic performance";description="Here are the requested academic results."}
+if(theme==="award"&&hits.every(h=>h.id===12)){title="IIT JAM 2024";description="His documented examination result."}
+if(theme==="award"&&hits.every(h=>h.id===13)){title="GATE 2026";description="His documented examination result."}
+if(theme==="research"&&hits.every(h=>/ — supervisor:/.test(h.text))){title="Research supervisors";description="The supervisors named in his academic record."}
+if(hits.every(h=>/ — period:/.test(h.text))){title="Academic timeline";description="Here are the documented dates."}
+return [theme,symbol,title,description];
+}
+const replyTopics=[["🎓 Education","What is his education?","education"],["🔬 Research","What are his research projects?","research"],["📚 Teaching","What are his teaching roles?","teaching"],["🏆 Achievements","What are his achievements?","award"],["⌘ Skills","What are his skills?","skills"],["✉ Contact","How to connect with Sourav?","contact"]];
+function renderTopics(el){const grid=answerNode("div","ask-reply-topics");for(const [label,q,theme] of replyTopics){const b=answerNode("button","ask-reply-topic",label);b.type="button";b.dataset.theme=theme;b.addEventListener("click",()=>answer(q));grid.append(b)}el.append(grid)}
+function renderAnswer(result,q){
 const hits=result.hits,el=message("","bot");
-el.classList.add("ask-rich-answer");
+el.classList.add("ask-rich-answer");const [theme,symbol,title,description]=replyPresentation(result,q);el.dataset.replyTheme=theme;
 const heading=answerNode("div","ask-reply-heading");const logo=answerNode("span","ask-reply-orb");logo.setAttribute("aria-hidden","true");const img=document.createElement("img");img.src="assets/sb-aurora.svg";img.alt="";img.width=27;img.height=27;logo.append(img);heading.append(logo,answerNode("strong","ask-reply-name","Sourav AI"));el.append(heading);
-const intro=answerNode("p","ask-reply-intro",result.reset?"Of course! Let’s start again. What would you like to know?":hits.length?"Here’s what Sourav’s CV says:":fallbackText);el.append(intro);
+const hero=answerNode("div","ask-reply-hero");hero.append(answerNode("strong","ask-reply-title",symbol+" "+title),answerNode("p","ask-reply-intro",description));el.append(hero);
+if(result.casual||result.reset){if(["greeting","profile"].includes(theme))renderTopics(el);return el}
 if(hits.length){
 const stack=answerNode("div","ask-answer-stack");hits.forEach((hit,i)=>renderHit(stack,hit,i));el.append(stack);
 if(result.missing.length){const note=answerNode("div","ask-answer-notice");note.append(answerNode("strong","", "Some details are not specified"),answerNode("p","","I’m sorry, the CV does not specify: "+result.missing.join("; ")+". Please contact Sourav for those details."),actionLink("✉ Contact Sourav","mailto:bayensourav60@gmail.com"));el.append(note)}
@@ -125,5 +151,5 @@ const tools=answerNode("div","ask-answer-tools"),copy=answerNode("button","ask-c
 return el;
 }
 
-function answer(q){q=q.trim();if(!q)return;message(q,"user");const casual=casualReply(q);if(casual){message(casual,"bot");input.value="";log.scrollTop=log.scrollHeight;return}const result=resolveQuestion(q);renderAnswer(result);input.value="";log.scrollTop=log.scrollHeight}
+function answer(q){q=q.trim();if(!q)return;message(q,"user");const result=resolveQuestion(q);renderAnswer(result,q);input.value="";log.scrollTop=log.scrollHeight}
 for(const [label,q,theme] of [["🎓 Education","What is his education?","education"],["🔬 Research","What are his research projects?","research"],["📚 Teaching","What are his teaching roles?","teaching"],["🏆 Achievements","What are his achievements?","awards"]]){const b=document.createElement("button");b.type="button";b.textContent=label;b.dataset.topic=theme;b.setAttribute("aria-label",q);b.addEventListener("click",()=>answer(q));suggestions.append(b)}root.querySelector("form").addEventListener("submit",e=>{e.preventDefault();answer(input.value)});})();
