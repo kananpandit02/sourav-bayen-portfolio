@@ -1,0 +1,15 @@
+{
+  "announcements": [
+    {
+      "id": "academy-prelaunch",
+      "title": "SΣB Academy — Coming Soon!",
+      "message": "Beyond the Blackboard. Beyond Boundaries. A new mathematics learning platform by Sourav Bayen.",
+      "category": "Academy",
+      "link": "index.html#sb-academy",
+      "linkLabel": "Discover Academy",
+      "active": true,
+      "featured": true,
+      "floating": true
+    }
+  ]
+}
