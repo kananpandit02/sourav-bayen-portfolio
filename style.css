@@ -696,3 +696,18 @@ nav.aurora-nav .links a.sba-nav-link:hover,nav.aurora-nav .links a.sba-nav-link:
 @keyframes sba-nav-emblem{0%,100%{transform:translateY(0);box-shadow:0 2px 8px #a78bfa44}45%{transform:translateY(-1px);box-shadow:0 3px 11px #67e8f966}60%{transform:translateY(0)}}
 @keyframes sba-nav-twinkle{0%,100%{opacity:.85}50%{opacity:1;text-shadow:0 0 7px #f5ce8390}}
 @media(prefers-reduced-motion:reduce){nav.aurora-nav .links a.sba-nav-link,nav.aurora-nav .links a.sba-nav-link:before,nav.aurora-nav .links a.sba-nav-link .aurora-nav-icon,nav.aurora-nav .links a.sba-nav-link small:before{animation:none!important;transition:none!important}}
+
+
+/* Academy responsive levitation CTA */
+nav.aurora-nav .links a.sba-nav-link{min-height:54px;padding:7px 14px;gap:10px;border-radius:14px;animation:sba-nav-aura 5s ease-in-out infinite,sba-nav-levitate 4s ease-in-out infinite;transform-origin:center;position:relative}
+nav.aurora-nav .links a.sba-nav-link .aurora-nav-icon{width:34px;height:34px;border-radius:10px}
+nav.aurora-nav .links a.sba-nav-link .aurora-nav-icon svg{width:21px;height:21px}
+nav.aurora-nav .links a.sba-nav-link>span:last-child{font-size:14px;gap:5px}
+nav.aurora-nav .links a.sba-nav-link small{font-size:9px;letter-spacing:.12em}
+@keyframes sba-nav-levitate{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px) scale(1.025)}}
+@media(min-width:1121px) and (max-width:1550px){nav.aurora-nav .links a.sba-nav-link{padding:6px 9px;min-height:50px;gap:7px}nav.aurora-nav .links a.sba-nav-link .aurora-nav-icon{width:29px;height:29px}nav.aurora-nav .links a.sba-nav-link>span:last-child{font-size:12px}nav.aurora-nav .links a.sba-nav-link small{font-size:8px}}
+@media(max-width:1120px){nav.aurora-nav .links a.sba-nav-link{grid-column:1/-1;width:100%;min-height:58px;max-width:100%;box-sizing:border-box;padding:10px 14px;justify-content:center;animation:sba-nav-aura 5s ease-in-out infinite,sba-nav-mobile-levitate 4s ease-in-out infinite}nav.aurora-nav .links a.sba-nav-link>span:last-child{font-size:15px}nav.aurora-nav .links a.sba-nav-link small{font-size:9px}}
+@keyframes sba-nav-mobile-levitate{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@media(max-width:360px){nav.aurora-nav .links a.sba-nav-link{padding:8px;gap:7px}nav.aurora-nav .links a.sba-nav-link>span:last-child{font-size:13px}nav.aurora-nav .links a.sba-nav-link .aurora-nav-icon{width:30px;height:30px}}
+nav.aurora-nav .links a.sba-nav-link:hover,nav.aurora-nav .links a.sba-nav-link:focus-visible{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){nav.aurora-nav .links a.sba-nav-link{animation:none!important;transform:none!important}}
