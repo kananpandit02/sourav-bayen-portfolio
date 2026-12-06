@@ -531,3 +531,21 @@ html[data-theme="dark"] #ask-sourav :is(button,a,input,select,summary):focus-vis
 #ask-sourav .ask-device-panel p{margin:0;font-size:12px;overflow-wrap:anywhere}
 #ask-sourav .ask-network-badge{display:block;color:#fde68a;font-size:10px;background:#78350f;border-radius:5px;padding:2px 5px}
 @media(max-width:600px){#ask-sourav .ask-premium-actions button,#ask-sourav .ask-followups button,#ask-sourav .ask-device-panel button{min-height:44px}#ask-sourav .ask-window-actions{flex-wrap:wrap;max-width:96px}#ask-sourav .ask-history-sidebar{max-height:100%}}
+
+/* Compact side-edge launcher: independent fold and chat controls. */
+#ask-sourav .ask-launch-dock{display:flex;align-items:center;justify-content:flex-end;gap:4px;max-width:calc(100vw - 24px)}
+#ask-sourav .ask-fold{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:1px solid #c4b5fd99;border-radius:12px;background:#302050;color:#fff;font:700 25px/1 system-ui;cursor:pointer;box-shadow:0 4px 14px #312e8130}
+#ask-sourav .ask-fold:focus-visible{outline:3px solid #67e8f9;outline-offset:2px}
+#ask-sourav .ask-launch{box-sizing:border-box;flex:none;flex-direction:row-reverse;justify-content:flex-start;gap:0;width:44px;height:44px;min-height:44px;padding:3px;border-radius:14px;overflow:hidden;transition:width .22s ease,gap .22s ease,padding .22s ease}
+#ask-sourav .ask-launch-orb{width:36px;height:36px;border-radius:9px;flex:none}
+#ask-sourav .ask-launch-label{display:none;white-space:nowrap;overflow:hidden}
+#ask-sourav .ask-launch-star{display:none}
+#ask-sourav.ask-launch-unfolded .ask-launch{width:190px;max-width:calc(100vw - 80px);gap:8px;padding:3px 9px}
+#ask-sourav.ask-launch-unfolded .ask-launch-label{display:flex;flex:1;min-width:0}
+#ask-sourav.ask-launch-unfolded .ask-launch-label strong{font-size:14px}
+#ask-sourav.ask-launch-unfolded .ask-launch-label small{font-size:9px}
+#ask-sourav.ask-expanded .ask-launch-dock{visibility:hidden}
+.back-top{width:44px;height:44px;right:18px;bottom:74px}
+body:has(#ask-sourav .ask-panel:not([hidden])) .back-top{right:auto;left:18px;bottom:18px}
+@media(max-width:600px){.back-top{right:12px;bottom:calc(max(12px,env(safe-area-inset-bottom,0px)) + 56px)}body:has(#ask-sourav .ask-panel:not([hidden])) .back-top{left:12px;bottom:max(12px,env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){#ask-sourav .ask-launch{transition:none!important}}
