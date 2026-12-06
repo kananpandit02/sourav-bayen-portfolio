@@ -788,3 +788,16 @@ nav.aurora-nav .links a.sba-nav-link:hover,nav.aurora-nav .links a.sba-nav-link:
 @keyframes sb-ann-ring{0%,82%,100%{transform:rotate(0)}86%,94%{transform:rotate(9deg)}90%,98%{transform:rotate(-9deg)}}
 @media(max-width:760px){.sb-ann-bar{min-height:42px;gap:5px;padding:5px 7px}.sb-ann-mark{font-size:0;padding:6px}.sb-ann-mark::before{width:8px;height:8px}.sb-ann-position{font-size:9px}.sb-ann-bar .sb-ann-link{font-size:10px;padding:5px 6px;max-width:74px}.sb-ann-summary{min-width:0}.sb-ann-pause,.sb-ann-bar .sb-ann-close{min-width:28px;min-height:30px}}
 @media(prefers-reduced-motion:reduce){.sb-ann-bar,.sb-ann-mark::before,.sb-ann-bell svg,.sb-ann-track.sb-ann-enter{animation:none!important}.sb-ann-rotation-progress{display:none}}
+
+
+/* Academy blockbuster finale and closing credits */
+.sba-cinema[data-scene="5"]:not(.sba-cinema-finale){background:radial-gradient(ellipse at center,#30205f,#080b1b 76%)}
+.sba-cinema.sba-cinema-finale,.sba-cinema.sba-cinema-credit{background:radial-gradient(ellipse at center,#51351c,#171126 48%,#080b16 80%)}
+.sb-academy-promo .sba-cinema-finale #sba-teaser-text{color:#ffe2a0;font-size:clamp(32px,6vw,70px);font-weight:900;text-shadow:0 0 25px #dcb15f66}
+.sb-academy-promo .sba-cinema-credit #sba-teaser-text{font-family:Georgia,serif;font-size:clamp(30px,5vw,60px);font-weight:600;color:#ffe2a0}
+.sba-cinema-finale .sba-teaser-mark,.sba-cinema-credit .sba-teaser-mark{background:linear-gradient(140deg,#fff1c5,#b77d2d,#694117);color:#24180b;box-shadow:0 0 40px #eab95f66}
+.sba-cinema-finale .sba-cinema-orbit,.sba-cinema-credit .sba-cinema-orbit{border-color:#f5ce8377;box-shadow:0 0 65px #eab95f44}
+.sba-cinema-finale.playing .sba-cinema-orbit{animation:sba-golden-wave 2.5s ease-out infinite}
+.sba-cinema-credit .sba-cinema-story::after{content:"";width:70%;height:1px;background:linear-gradient(90deg,transparent,#f5ce83,transparent)}
+@keyframes sba-golden-wave{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.5);opacity:.15}}
+@media(prefers-reduced-motion:reduce){.sba-cinema-finale.playing .sba-cinema-orbit{animation:none!important}}
