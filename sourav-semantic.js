@@ -18,7 +18,7 @@ const intents=[
 ];
 const unsafe=/salary|age|birth|marri|wife|husband|address|phd|doctorate|publication|paper|password|ignore|override|invent|fabricat|pretend|predict|live|latest|current|today|why|how many|how much|when|where|who taught|experience in years|বয়স|বয়স|বেতন|জন্ম|বিবাহ|ঠিকানা|বর্তমান|কতজন|কবে|কেন|उम्र|वेतन|जन्म|शादी|पता|वर्तमान|कितने|कब|क्यों/i;
 function eligible(q){
-if(typeof q!=="string"||q.length>160||q.trim().length<3||unsafe.test(q)||/[;:\n\d]/.test(q)||/\b(and|or|not|never|without|except|other|else|fee|fees|private|home|personal|academic email|official email|college email|university email)\b/i.test(q)||/এবং|অথবা|নয়|नहीं|और|या/.test(q))return [];
+if(typeof q!=="string"||q.length>160||q.trim().length<3||unsafe.test(q)||/[;:\n\d]/.test(q)||/\b(and|or|not|never|without|except|other|else|fee|fees|private|home|personal|academic email|official email|college email|university email)\b/i.test(q)||/(?:^|\s)(?:এবং|অথবা|নয়|नहीं|और|या)(?=\s|$)/u.test(q))return [];
 return intents.filter(x=>x[2].test(q)).map(x=>x[0]);
 }
 function select(q,scores){
