@@ -69,7 +69,32 @@ if(/\b(skills|leadership|problem solving|time management)\b/.test(q))return yes(
 if(/\b(who is|introduce|profile|summary|background|about him|about sourav|about he|what does (?:he|sourav) do|what do he do)\b/.test(q))return yes([0]);
 return no();
 }
+
+// Exact multilingual phrases, not unrestricted keyword guesses. Answers still come from the CV resolver.
+function nativeQuestion(q){
+const s=q.normalize("NFKC").replace(/[\u200c\u200d]/g,"").trim().replace(/[?!.।？！]+$/g,"").trim().toLowerCase().replace(/\s+/g," ");
+const groups=[
+["What is his education?",/^(?:(?:সৌরভের|তার|তাঁর|আপনার) )?(?:শিক্ষাগত যোগ্যতা(?: কী| কি| বলুন)?|শিক্ষা সম্পর্কে বলুন|কোথায় পড়াশোনা করেছেন|কোথায় পড়াশোনা করেছেন|কোথায় পড়েছেন|পড়াশোনা সম্পর্কে বলুন)$|^(?:(?:उनकी|आपकी|सौरव की) )?(?:शैक्षिक योग्यता(?: क्या है| बताइए| बताएं)?|शिक्षा के बारे में बताइए|कहाँ पढ़ाई की|कहां पढ़ाई की|पढ़ाई के बारे में बताइए)$/u],
+["What are his research projects?",/^(?:(?:সৌরভের|তার|তাঁর|আপনার) )?(?:গবেষণা(?: সম্পর্কে বলুন| কী| কি)?|গবেষণার বিষয় কী)$|^(?:(?:उनके|उनका|आपका|सौरव का) )?(?:शोध(?: बताइए| के बारे में बताइए| क्या है)?|अनुसंधान बताइए)$/u],
+["What are his teaching roles?",/^(?:শিক্ষকতা সম্পর্কে বলুন|কী পড়ান|কি পড়ান|কী পড়ান|কোথায় পড়ান)$|^(?:क्या पढ़ाते हैं|शिक्षण बताइए|शिक्षण अनुभव बताइए)$/u],
+["What are his achievements?",/^(?:অর্জন কী|সাফল্য বলুন|অর্জন সম্পর্কে বলুন)$|^(?:उपलब्धि बताइए|पुरस्कार बताइए|उपलब्धियां बताइए)$/u],
+["What are his skills?",/^(?:দক্ষতা(?: কী| বলুন)?|প্রযুক্তিগত দক্ষতা কী)$|^(?:कौशल बताइए|तकनीकी कौशल बताइए)$/u],
+["What subjects did he study?",/^(?:পাঠ্য বিষয় বলুন|বিষয় কী)$|^(?:विषय बताइए|पाठ्यक्रम बताइए)$/u],
+["How to connect with Sourav?",/^(?:যোগাযোগ(?: কীভাবে করব| কিভাবে করব| করতে চাই)?|কীভাবে যোগাযোগ করব|কিভাবে যোগাযোগ করব)$|^(?:संपर्क कैसे करें|संपर्क बताइए)$/u],
+["What is his mobile number?",/^(?:(?:তার|তাঁর|আপনার) )?(?:ফোন|মোবাইল) নম্বর(?: দিন| কী| কি)?$|^(?:(?:उनका|आपका) )?(?:फोन|फ़ोन|मोबाइल) नंबर(?: बताइए| क्या है)?$/u],
+["What are his email details?",/^(?:ইমেল|ইমেইল|ই-মেইল)(?: দিন| কী| কি)?$|^ईमेल(?: बताइए| क्या है)?$/u],
+["What is his GATE rank?",/^(?:gate|গেট|गेट) (?:rank|র্যাঙ্ক|র‍্যাঙ্ক|র‌্যাঙ্ক|র‍্যাংক|র্যাংক|র‍্যাঙ্ক কত|র্যাঙ্ক কত|रैंक)(?: কী| কত| क्या है)?$/u],
+["What is his IIT JAM rank?",/^(?:iit jam|jam|জ্যাম|जैम) (?:rank|র্যাঙ্ক|র‍্যাঙ্ক|रैंक)(?: কত| কী| क्या है)?$/u],
+["What is his MSc CGPA?",/^(?:msc|m.sc|এমএসসি|एमएससी) (?:cgpa|সিজিপিএ|सीजीपीए)(?: কত| কী| क्या है)?$/u],
+["Who is Sourav?",/^(?:সৌরভ কে|পরিচয় দিন|পরিচিতি বলুন)$|^(?:सौरव कौन हैं|परिचय बताइए)$/u],
+["Hi",/^(?:নমস্কার|হ্যালো|হাই|नमस्ते|नमस्कार|हैलो)$/u],
+["Thank you",/^(?:ধন্যবাদ|शुक्रिया|धन्यवाद)$/u]
+];
+return groups.find(([,re])=>re.test(s))?.[0]||null;
+}
+
 function resolveQuestion(q){
+const native=nativeQuestion(q);if(native)q=native;
 const conversational=casualReply(q);if(conversational)return {hits:[],missing:[],casual:conversational};
 if(/^(clear|reset|new chat|start over)$/i.test(q.trim())){contextIds=[];return {hits:[],missing:[],reset:true}}
 if(/^(?:please\s+)?(?:show|give|share|list|provide|tell me)?\s*(?:me\s+)?(?:the\s+|his\s+|your\s+)?(?:all|full|complete|entire)\s+(?:cv|resume|profile)\s*[?!.]*$/i.test(q)){contextIds=records.map((_,i)=>i);return {hits:records.map((_,i)=>make(i)),missing:[]}}
@@ -90,7 +115,7 @@ const finish=(value)=>{if(done)return;done=true;clearTimeout(timer);if(worker){w
 const fail=()=>{worker?.terminate();if(semanticWorker===worker)semanticWorker=null;semanticEnabled=false;semanticPreparing=false;semanticSwitch();semanticStatus("Enhanced Intelligence unavailable. Standard assistant is ready.");finish(null)};
 const cancel=()=>{worker?.terminate();if(semanticWorker===worker)semanticWorker=null;finish(null)};
 const receive=e=>{const d=e.data||{};if(d.type==="progress"){if(prepare)semanticStatus("Preparing Enhanced Intelligence… "+d.progress+"% of current file",d.progress);return}if(d.id!==id)return;if(d.error){fail();return}finish(prepare?d.ready===true:semanticCanonical.has(d.canonical)?d.canonical:null)};
-try{if(!semanticWorker)semanticWorker=new Worker("sourav-semantic-worker.js");worker=semanticWorker;semanticCancel=cancel;worker.addEventListener("message",receive);worker.addEventListener("error",fail);timer=setTimeout(fail,prepare?180000:30000);worker.postMessage({id,q,type:prepare?"prepare":"query"})}catch{fail()}
+try{if(!semanticWorker)semanticWorker=new Worker("sourav-semantic-worker.js?v=4",{type:"module"});worker=semanticWorker;semanticCancel=cancel;worker.addEventListener("message",receive);worker.addEventListener("error",fail);timer=setTimeout(fail,prepare?180000:30000);worker.postMessage({id,q,type:prepare?"prepare":"query"})}catch{fail()}
 })}
 async function prepareSemantic(){semanticPreparing=true;semanticSwitch();semanticStatus("Preparing Enhanced Intelligence…",-1);const ready=await semanticRequest("",true);if(!semanticPreparing)return;semanticPreparing=false;semanticEnabled=ready===true;semanticSwitch();semanticStatus(semanticEnabled?"Enhanced Intelligence Ready":"Enhanced Intelligence unavailable. Standard assistant is ready.");if(semanticEnabled)setTimeout(()=>{if(semanticEnabled&&!semanticBusy&&!semanticPreparing)semanticStatus("")},3500)}
 function semanticLookup(q){return semanticRequest(q)}
@@ -169,7 +194,7 @@ function renderTopics(el){const grid=answerNode("div","ask-reply-topics");for(co
 function renderAnswer(result,q){
 const hits=result.hits,el=message("","bot");
 el.classList.add("ask-rich-answer");const [theme,symbol,title,description]=replyPresentation(result,q);el.dataset.replyTheme=theme;
-const heading=answerNode("div","ask-reply-heading");const logo=answerNode("span","ask-reply-orb");logo.setAttribute("aria-hidden","true");const img=document.createElement("img");img.src="assets/sb-aurora.svg";img.alt="";img.width=27;img.height=27;logo.append(img);heading.append(logo,answerNode("strong","ask-reply-name","Sourav AI"));el.append(heading);
+const heading=answerNode("div","ask-reply-heading");const logo=answerNode("span","ask-reply-orb");logo.setAttribute("aria-hidden","true");const img=document.createElement("img");img.src="assets/sb-aurora.svg";img.alt="";img.width=27;img.height=27;logo.append(img);heading.append(logo,answerNode("strong","ask-reply-name","Sourav AI"));if(result.enhancedMatch){const match=answerNode("span","ask-enhanced-match","✦ Enhanced Match");match.title="Matched using the on-device semantic model";heading.append(match)}el.append(heading);
 const hero=answerNode("div","ask-reply-hero");hero.append(answerNode("strong","ask-reply-title",symbol+" "+title),answerNode("p","ask-reply-intro",description));el.append(hero);
 if(result.casual||result.reset){if(["greeting","profile"].includes(theme))renderTopics(el);addReplyActions(el,title+"\n"+description);return el}
 if(hits.length){
@@ -180,7 +205,7 @@ addReplyActions(el,hits.map(h=>h.text+"\nSource: CV, page 1 — "+h.section).joi
 return el;
 }
 
-async function answer(q){q=q.trim();if(!q||semanticBusy)return;const epoch=chatEpoch;message(q,"user");input.value="";let result=resolveQuestion(q);if(semanticEnabled&&!result.hits.length&&!result.casual&&!result.reset){semanticBusy=true;const submit=root.querySelector('button[type="submit"]');input.disabled=true;if(submit)submit.disabled=true;semanticSwitch();showTyping();try{const canonical=await semanticLookup(q);if(epoch!==chatEpoch)return;if(canonical)result=resolveQuestion(canonical)}finally{if(epoch===chatEpoch){semanticBusy=false;input.disabled=false;if(submit)submit.disabled=false;semanticSwitch();hideTyping()}}}if(epoch!==chatEpoch)return;renderAnswer(result,q);scrollBottom()}
+async function answer(q){q=q.trim();if(!q||semanticBusy)return;const epoch=chatEpoch;message(q,"user");input.value="";let result=resolveQuestion(q);if(semanticEnabled&&!result.hits.length&&!result.casual&&!result.reset){semanticBusy=true;const submit=root.querySelector('button[type="submit"]');input.disabled=true;if(submit)submit.disabled=true;semanticSwitch();showTyping();try{const canonical=await semanticLookup(q);if(epoch!==chatEpoch)return;if(canonical){result=resolveQuestion(canonical);if(result.hits.length)result.enhancedMatch=true}}finally{if(epoch===chatEpoch){semanticBusy=false;input.disabled=false;if(submit)submit.disabled=false;semanticSwitch();hideTyping()}}}if(epoch!==chatEpoch)return;renderAnswer(result,q);scrollBottom()}
 const semanticControls=answerNode("div","ask-semantic-controls");
 const semanticRow=answerNode("div","ask-semantic-row"),semanticLabel=answerNode("span","ask-semantic-label","✦ Enhanced Intelligence"),semanticToggle=answerNode("button","ask-semantic-toggle");semanticToggle.type="button";semanticToggle.setAttribute("role","switch");semanticToggle.setAttribute("aria-label","Enhanced Intelligence");semanticToggle.setAttribute("aria-checked","false");semanticToggle.dataset.state="off";semanticToggle.append(answerNode("span","ask-semantic-knob"));
 const semanticInfo=answerNode("span","ask-semantic-status");semanticInfo.setAttribute("role","status");semanticInfo.hidden=true;const semanticProgress=answerNode("progress","ask-semantic-progress");semanticProgress.max=100;semanticProgress.hidden=true;semanticProgress.setAttribute("aria-label","Current model file download progress");
