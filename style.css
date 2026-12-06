@@ -309,3 +309,5 @@ html[data-theme="dark"] #ask-sourav{--chat-surface:#10152e;--chat-ink:#e0e7ff;--
 @media(max-width:360px){#ask-sourav .ask-head{gap:5px;padding:8px}#ask-sourav .ask-orb{width:28px;height:28px}#ask-sourav .ask-window-actions button{width:29px}#ask-sourav .ask-ready{display:none}}
 @media(max-height:500px){#ask-sourav .ask-note-premium{display:flex!important;max-height:30dvh;overflow:auto}#ask-sourav .ask-note-premium>strong,#ask-sourav .ask-note-grounding,#ask-sourav .ask-note-premium>a{display:none}#ask-sourav .ask-suggestions{display:none}#ask-sourav .ask-head{padding:6px 8px!important}}
 @media(prefers-reduced-motion:reduce){#ask-sourav .ask-typing-dots i{animation:none}#ask-sourav *{scroll-behavior:auto!important}}
+
+#ask-sourav .ask-enhanced-match{margin-left:auto;max-width:50%;color:#a5f3fc;font:650 10px/1.4 system-ui,sans-serif;overflow-wrap:anywhere;text-align:right}
