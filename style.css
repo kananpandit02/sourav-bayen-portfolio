@@ -769,3 +769,22 @@ nav.aurora-nav .links a.sba-nav-link:hover,nav.aurora-nav .links a.sba-nav-link:
 .sba-volume-control input[type=range]{width:clamp(90px,24vw,200px);min-width:0;accent-color:#c4b5fd;cursor:pointer}
 .sba-volume-control output{min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:600px){.sba-teaser.sba-cinema{padding-bottom:155px;min-height:400px}.sba-cinema-controls .sba-volume-control{grid-column:1/-1}.sba-cinema-bottom{bottom:146px}.sba-cinema #sba-teaser-progress{bottom:134px}}
+
+
+/* Premium rotating aurora announcement strip */
+.sb-ann-bar{position:relative;isolation:isolate;overflow:hidden;min-height:42px;background:linear-gradient(110deg,#09253d,#522594,#173b59,#522594,#09253d);background-size:300% 100%;animation:sb-ann-aurora 12s ease-in-out infinite alternate;border-bottom:1px solid #a78bfa99}
+.sb-ann-mark{display:inline-flex;align-items:center;gap:6px;flex:none;white-space:nowrap}
+.sb-ann-mark::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:#86efac;animation:sb-ann-beacon 2.4s ease-in-out infinite}
+.sb-ann-track{animation-duration:14s}
+.sb-ann-track.sb-ann-enter{animation:sb-ann-marquee 14s linear infinite}
+.sb-ann-position{flex:none;font:700 10px system-ui;color:#e0d5ff;white-space:nowrap}
+.sb-ann-rotation-progress{position:absolute;bottom:0;left:0;height:2px;width:0;background:linear-gradient(90deg,#22d3ee,#c084fc,#f5ce83);pointer-events:none}
+.sb-ann-bar .sb-ann-link{background:linear-gradient(120deg,#6036bc,#8439c7);border:1px solid #c4b5fd66;border-radius:7px;padding:6px 10px;color:#fff;font-weight:750;text-align:center}
+.sb-ann-bell svg{transform-origin:50% 15%;animation:sb-ann-ring 6s ease-in-out infinite}
+.sb-ann-bar.sb-ann-paused,.sb-ann-bar:hover,.sb-ann-bar:focus-within{animation-play-state:paused}
+.sb-ann-bar.sb-ann-paused .sb-ann-mark::before{animation-play-state:paused}
+@keyframes sb-ann-aurora{to{background-position:100% 50%}}
+@keyframes sb-ann-beacon{50%{box-shadow:0 0 8px #86efac;opacity:.7}}
+@keyframes sb-ann-ring{0%,82%,100%{transform:rotate(0)}86%,94%{transform:rotate(9deg)}90%,98%{transform:rotate(-9deg)}}
+@media(max-width:760px){.sb-ann-bar{min-height:42px;gap:5px;padding:5px 7px}.sb-ann-mark{font-size:0;padding:6px}.sb-ann-mark::before{width:8px;height:8px}.sb-ann-position{font-size:9px}.sb-ann-bar .sb-ann-link{font-size:10px;padding:5px 6px;max-width:74px}.sb-ann-summary{min-width:0}.sb-ann-pause,.sb-ann-bar .sb-ann-close{min-width:28px;min-height:30px}}
+@media(prefers-reduced-motion:reduce){.sb-ann-bar,.sb-ann-mark::before,.sb-ann-bell svg,.sb-ann-track.sb-ann-enter{animation:none!important}.sb-ann-rotation-progress{display:none}}
