@@ -759,3 +759,13 @@ nav.aurora-nav .links a.sba-nav-link:hover,nav.aurora-nav .links a.sba-nav-link:
 @keyframes sba-cinema-drift{50%{transform:translateY(-13px) rotate(10deg)}}
 @media(max-width:600px){.sba-teaser.sba-cinema{min-height:365px;aspect-ratio:auto;padding:42px 10px 120px}.sba-cinema-story{max-width:94%;gap:10px}.sba-cinema-controls{display:grid;grid-template-columns:1fr 1fr;bottom:8px}.sba-cinema-controls button{min-height:44px}.sba-cinema-bottom{bottom:113px;font-size:8px}.sba-cinema #sba-teaser-progress{bottom:101px}.sba-cinema-top{font-size:8px}.sba-cinema-symbols span:nth-child(3),.sba-cinema-symbols span:nth-child(4){bottom:39%}}
 @media(prefers-reduced-motion:reduce){.sba-cinema *{animation:none!important}}
+
+
+/* Academy trailer volume controls */
+.sba-teaser.sba-cinema{padding-bottom:124px}
+.sba-cinema-bottom{bottom:104px}
+.sba-cinema #sba-teaser-progress{bottom:91px}
+.sba-cinema-controls .sba-volume-control{flex:0 0 100%;display:flex;align-items:center;justify-content:center;gap:8px;min-height:28px;font-size:12px;color:#e2e8f0}
+.sba-volume-control input[type=range]{width:clamp(90px,24vw,200px);min-width:0;accent-color:#c4b5fd;cursor:pointer}
+.sba-volume-control output{min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.sba-teaser.sba-cinema{padding-bottom:155px;min-height:400px}.sba-cinema-controls .sba-volume-control{grid-column:1/-1}.sba-cinema-bottom{bottom:146px}.sba-cinema #sba-teaser-progress{bottom:134px}}
