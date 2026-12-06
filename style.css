@@ -496,3 +496,21 @@ html[data-theme="dark"] #ask-sourav :is(button,a,input,select,summary):focus-vis
 #ask-sourav .ask-popup-footer{padding-top:8px;border-top:1px solid #ffffff1c;color:#a8b4cb;font-size:11px}
 @media(max-width:380px),(max-height:650px){#ask-sourav .ask-activation-body{padding:15px;gap:9px}#ask-sourav .ask-popup-orb{width:80px;height:80px;font-size:38px}#ask-sourav .ask-popup-heading{font-size:18px}}
 @media(prefers-reduced-motion:reduce){#ask-sourav .ask-popup-indeterminate:after{animation:none!important}}
+
+/* Local history drawer, scoped to the chat panel. */
+#ask-sourav .ask-history-button{min-width:34px;min-height:38px;border:1px solid #ffffff44;border-radius:9px;background:#ffffff13;color:#fff;cursor:pointer;font:700 18px system-ui}
+#ask-sourav .ask-history-sidebar{position:absolute;inset:0 auto 0 0;z-index:30;width:min(290px,90%);box-sizing:border-box;padding:12px;display:flex;flex-direction:column;gap:9px;overflow:auto;overscroll-behavior:contain;background:var(--chat-surface);color:var(--chat-ink);border-right:1px solid var(--chat-edge);box-shadow:12px 0 40px #0004;border-radius:inherit}
+#ask-sourav .ask-history-sidebar[hidden]{display:none!important}
+#ask-sourav .ask-history-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#ask-sourav .ask-history-sidebar button{min-height:36px;cursor:pointer;color:var(--chat-ink);background:var(--chat-control);border:1px solid var(--chat-edge);border-radius:8px;padding:7px;font:600 12px/1.4 system-ui}
+#ask-sourav .ask-history-search{width:100%;min-height:44px;box-sizing:border-box;border:1px solid var(--chat-edge);background:var(--chat-control);color:var(--chat-ink);border-radius:9px;padding:8px;font-size:16px}
+#ask-sourav .ask-history-list{flex:1;min-height:60px;overflow:auto;display:flex;flex-direction:column;gap:7px}
+#ask-sourav .ask-history-item{display:flex;flex-direction:column;gap:4px;border:1px solid var(--chat-edge);border-radius:9px;padding:6px}
+#ask-sourav .ask-history-select{text-align:left;overflow-wrap:anywhere;width:100%}
+#ask-sourav .ask-history-select[aria-current="true"]{border-color:#8b5cf6;background:#8b5cf622}
+#ask-sourav .ask-history-actions{display:flex;flex-wrap:wrap;gap:4px}
+#ask-sourav .ask-history-actions button{flex:1;min-width:0}
+#ask-sourav .ask-history-privacy{display:flex;gap:8px;align-items:center;font-size:12px}
+#ask-sourav .ask-history-privacy input{width:20px;height:20px;flex:none;accent-color:#7c3aed}
+#ask-sourav .ask-history-status,#ask-sourav .ask-history-empty{font-size:12px;color:var(--chat-muted);margin:0;overflow-wrap:anywhere}
+@media(max-width:600px){#ask-sourav .ask-history-sidebar{width:min(330px,94%);border-radius:0}#ask-sourav .ask-history-sidebar button,#ask-sourav .ask-history-button{min-height:44px}#ask-sourav .ask-window-actions{gap:3px}#ask-sourav .ask-history-button{min-width:38px}}
