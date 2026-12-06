@@ -11,7 +11,7 @@ for (const p of pages) {
   for (const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     const u = m[1].split(/[?#]/)[0];
     if (!u || /^(?:[a-z]+:|\/\/)/i.test(u)) continue;
-    assert.ok(fs.existsSync(path.resolve(root,u)), p + ': missing local asset ' + u);
+    assert.ok(fs.existsSync(path.resolve(root, u.replace(/^\/+/, ''))), p + ': missing local asset ' + u);
   }
 }
 const home = read('index.html');
