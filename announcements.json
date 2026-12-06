@@ -10,6 +10,24 @@
       "active": true,
       "featured": true,
       "floating": true
+    },
+    {
+      "id": "academy-trailer",
+      "title": "Exclusive cinematic first look",
+      "message": "Watch the 30-second SΣB Academy concept trailer.",
+      "category": "Academy",
+      "link": "index.html#sba-teaser",
+      "linkLabel": "Watch teaser",
+      "active": true
+    },
+    {
+      "id": "academy-demo",
+      "title": "Try the Academy experience",
+      "message": "Explore the interactive dashboard and free mathematics sample test.",
+      "category": "Academy",
+      "link": "index.html#sba-experience",
+      "linkLabel": "Try preview",
+      "active": true
     }
   ]
 }
