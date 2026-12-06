@@ -311,3 +311,23 @@ html[data-theme="dark"] #ask-sourav{--chat-surface:#10152e;--chat-ink:#e0e7ff;--
 @media(prefers-reduced-motion:reduce){#ask-sourav .ask-typing-dots i{animation:none}#ask-sourav *{scroll-behavior:auto!important}}
 
 #ask-sourav .ask-enhanced-match{margin-left:auto;max-width:50%;color:#a5f3fc;font:650 10px/1.4 system-ui,sans-serif;overflow-wrap:anywhere;text-align:right}
+
+/* Multilingual voice: compact language selector and clear active states. */
+#ask-sourav .ask-language-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:5px 10px;background:var(--chat-surface);color:var(--chat-muted);font:650 11px/1.4 system-ui,sans-serif;flex-shrink:0;border-top:1px solid var(--chat-edge)}
+#ask-sourav .ask-language{max-width:100%;min-height:30px;padding:3px 8px;border:1px solid var(--chat-edge);border-radius:8px;color:var(--chat-ink);background:var(--chat-control);font:600 12px/1.4 system-ui,sans-serif}
+#ask-sourav .ask-voice-status{display:flex;align-items:center;gap:7px;color:var(--chat-ink)}
+#ask-sourav .ask-voice-status[hidden]{display:none!important}
+#ask-sourav .ask-form .ask-mic{display:grid;place-items:center;border:1px solid #a78bfa;background:#302654;color:#ddd6fe;border-radius:14px;transition:background .2s,box-shadow .2s}
+#ask-sourav .ask-form .ask-mic svg{width:23px;height:23px}
+#ask-sourav .ask-form .ask-mic[aria-pressed="true"]{background:#065f46;border-color:#6ee7b7;color:#d1fae5;animation:ask-mic-pulse 1.6s ease-in-out infinite}
+#ask-sourav .ask-voice-wave{display:inline-flex;align-items:center;gap:3px;height:20px}
+#ask-sourav .ask-voice-wave i{display:block;width:3px;height:12px;background:#10b981;border-radius:3px;animation:ask-wave .8s ease-in-out infinite alternate}
+#ask-sourav .ask-voice-wave i:nth-child(2n){animation-delay:.2s}
+#ask-sourav .ask-voice-wave i:nth-child(3n){animation-delay:.4s}
+#ask-sourav .ask-reply-action{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+#ask-sourav .ask-reply-action svg{width:15px;height:15px;flex:none}
+#ask-sourav .ask-reply-action[aria-pressed="true"]{background:#831843;border-color:#f9a8d4;color:#fff}
+@keyframes ask-mic-pulse{0%,100%{box-shadow:0 0 0 2px #34d39944}50%{box-shadow:0 0 0 6px #34d39922}}
+@keyframes ask-wave{from{transform:scaleY(.35)}to{transform:scaleY(1.4)}}
+@media(max-width:360px){#ask-sourav .ask-language-row{gap:5px;padding:3px 8px}}
+@media(prefers-reduced-motion:reduce){#ask-sourav .ask-voice-wave i,#ask-sourav .ask-form .ask-mic[aria-pressed="true"]{animation:none!important}}
