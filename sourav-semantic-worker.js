@@ -11,7 +11,8 @@ return {pipe,vectors};
 })();
 return loading;
 }
-self.onmessage=async e=>{const {id,q}=e.data||{};try{
+self.onmessage=async e=>{const {id,q,type}=e.data||{};try{
+if(type==="prepare"){await model();self.postMessage({id,ready:true});return}
 if(!SouravSemantic.eligible(q).length){self.postMessage({id,canonical:null});return}
 const {pipe,vectors}=await model();const v=(await pipe(q,{pooling:"mean",normalize:true})).tolist()[0];
 const scores=vectors.map(x=>SouravSemantic.dot(x,v));
