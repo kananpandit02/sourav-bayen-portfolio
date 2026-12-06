@@ -441,3 +441,10 @@ html[data-theme="dark"] #ask-sourav{--chat-surface:#10152e;--chat-ink:#e0e7ff;--
 #ask-sourav .ask-language{max-width:65%}
 @media(max-width:600px){#ask-sourav .ask-heading .ask-intelligence-button{min-height:44px;font-size:15px}#ask-sourav .ask-intelligence-panel{max-height:40dvh}#ask-sourav.ask-keyboard .ask-intelligence-panel{max-height:25dvh}}
 @media(max-width:360px){#ask-sourav .ask-heading .ask-intelligence-button{font-size:13px}#ask-sourav .ask-heading p{display:none}}
+
+/* Isolate developer skills from global academic timeline list styling. */
+#ask-sourav .ask-developer-card .ask-dev-skills>li{counter-increment:none;position:static;display:flex;align-items:baseline;gap:9px;margin:0;padding:7px 10px;border:1px solid #52618b;border-radius:8px;background:#25334f;color:#f1f5ff;font-size:13px;line-height:1.45;min-height:0;box-shadow:none;transform:none}
+#ask-sourav .ask-developer-card .ask-dev-skills>li:before{content:"✓";position:static;inset:auto;color:#86efac;font-size:14px;font-weight:750;flex:none}
+#ask-sourav .ask-developer-card .ask-dev-skills>li:hover{background:#2c3d5d;transform:none;box-shadow:none}
+#ask-sourav .ask-developer-card .ask-dev-skills{gap:5px;counter-reset:none}
+@media(max-width:600px){#ask-sourav .ask-developer-card .ask-dev-skills>li{padding:6px 8px;font-size:12px}}
