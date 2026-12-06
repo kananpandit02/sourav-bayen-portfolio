@@ -236,3 +236,11 @@ nav.aurora-nav .links a[data-nav="gallery"]{--nav-color:#67e8f9;--nav-glow:#06b6
 #ask-sourav .ask-rich-answer :focus-visible{outline:2px solid #67e8f9;outline-offset:2px}
 @media(max-width:380px){#ask-sourav .ask-log .ask-rich-answer{padding:8px}#ask-sourav .ask-reply-hero{padding:9px 8px}#ask-sourav .ask-reply-topic{font-size:11px}}
 @media(prefers-reduced-motion:reduce){#ask-sourav .ask-log .ask-rich-answer{animation:none!important}}
+
+/* Optional on-device smart matching controls */
+#ask-sourav .ask-semantic-controls{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;min-width:0;padding-bottom:5px;border-bottom:1px solid #a78bfa44}
+#ask-sourav .ask-semantic-toggle{max-width:100%;min-height:34px;padding:5px 12px;border:1px solid #67e8f977;border-radius:8px;background:#15354a;color:#a5f3fc;font:700 11px/1.4 system-ui,sans-serif;cursor:pointer}
+#ask-sourav .ask-semantic-toggle:hover{background:#22516a}
+#ask-sourav .ask-semantic-status{font-size:10px;color:#ddd6fe;line-height:1.4;overflow-wrap:anywhere}
+#ask-sourav .ask-form :disabled{opacity:.65;cursor:wait}
+@media(max-height:500px){#ask-sourav .ask-note-premium{display:none}}
