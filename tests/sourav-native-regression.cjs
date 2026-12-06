@@ -22,7 +22,7 @@ const groups=[
 ];
 for(const [canonical,qs] of groups){api.reset();const expected=api.resolveQuestion(canonical);for(const q of qs){if(q==="কৌশল নয়")continue;api.reset();check(q+" native",api.nativeQuestion(q)===canonical);const got=api.resolveQuestion(q);check(q+" equivalent",JSON.stringify(got)===JSON.stringify(expected));check(q+" no semantic badge",!got.enhancedMatch)}}
 for(const q of ["বেতন কত","বয়স কত","গবেষণা এবং বেতন","শিক্ষাগত যোগ্যতা নয়","কৌশল নয়","शिक्षा और वेतन","वेतन कितना है","शोध प्रकाशन","গবেষণার প্রকাশনা","শিক্ষাগত যোগ্যতা কী 2028"]){check(q+" native rejected",api.nativeQuestion(q)===null)}
-check("module worker",js.includes('new Worker("sourav-semantic-worker.js?v=4",{type:"module"})'));
+check("module worker",js.includes('new Worker("sourav-semantic-worker.js?v=5",{type:"module"})'));
 check("actual semantic path flag",js.includes("if(result.hits.length)result.enhancedMatch=true"));
 check("conditional badge",js.includes('if(result.enhancedMatch){const match=answerNode("span","ask-enhanced-match"'));
 return {total,passed:total-failures.length,failures}
