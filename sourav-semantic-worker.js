@@ -8,8 +8,8 @@ const {pipeline,env}=await import("https://cdn.jsdelivr.net/npm/@huggingface/tra
 env.allowLocalModels=false;env.useBrowserCache=true;
 // Avoid nested runtime workers and cross-origin isolation requirements.
 if(env.backends?.onnx?.wasm){env.backends.onnx.wasm.numThreads=1;env.backends.onnx.wasm.proxy=false;}
-const pipe=await pipeline("feature-extraction","Xenova/paraphrase-multilingual-MiniLM-L12-v2",{device:"wasm",dtype:"q8",revision:"2c4055b12046f11709e9df2c122e59ffbdc2f900",progress_callback:p=>{if(p.status==="progress"&&Number.isFinite(p.progress))self.postMessage({type:"progress",progress:Math.round(p.progress)})}});
-const vectors=(await pipe(routing.questions,{pooling:"mean",normalize:true})).tolist();
+const pipe=await pipeline("feature-extraction","Xenova/paraphrase-multilingual-MiniLM-L12-v2",{device:"wasm",dtype:"q8",revision:"2c4055b12046f11709e9df2c122e59ffbdc2f900",progress_callback:p=>{if(p.status==="progress"&&Number.isFinite(p.progress))self.postMessage({type:"progress",progress:Math.round(p.progress)});else if(p.status==="initiate"||p.status==="download")self.postMessage({type:"stage",stage:"download"});else if(p.status==="ready")self.postMessage({type:"stage",stage:"initialize"})}});
+self.postMessage({type:"stage",stage:"initialize"});const vectors=(await pipe(routing.questions,{pooling:"mean",normalize:true})).tolist();
 if(vectors.length!==routing.questions.length||vectors.some(v=>!v.length||v.some(x=>!Number.isFinite(x))))throw Error("Invalid model embeddings");
 return {pipe,vectors};
 })();
