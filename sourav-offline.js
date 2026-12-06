@@ -1,6 +1,6 @@
 /* Static portfolio offline shell. Never cache third-party requests, form submissions or model downloads here. */
-const CACHE="sourav-static-5.0.3";
-const SHELL=["./","index.html","education.html","teaching.html","awards.html","research.html","gallery.html","cv.html","CV.pdf","style.css?v=5.0.3","math.js?v=5.0.3","ask-sourav.js?v=5.0.3","portfolio-tools.js?v=5.0.3","assets/sb-aurora.svg"];
+const CACHE="sourav-static-5.0.4";
+const SHELL=["./","index.html","education.html","teaching.html","awards.html","research.html","gallery.html","cv.html","CV.pdf","style.css?v=5.0.4","math.js?v=5.0.4","ask-sourav.js?v=5.0.4","portfolio-tools.js?v=5.0.4","assets/sb-aurora.svg"];
 const allowed=new Set(SHELL.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener("install",event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(SHELL);await self.skipWaiting()})())});
 self.addEventListener("activate",event=>{event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith("sourav-static-")&&key!==CACHE)await caches.delete(key);await self.clients.claim()})())});
