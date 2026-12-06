@@ -331,3 +331,56 @@ html[data-theme="dark"] #ask-sourav{--chat-surface:#10152e;--chat-ink:#e0e7ff;--
 @keyframes ask-wave{from{transform:scaleY(.35)}to{transform:scaleY(1.4)}}
 @media(max-width:360px){#ask-sourav .ask-language-row{gap:5px;padding:3px 8px}}
 @media(prefers-reduced-motion:reduce){#ask-sourav .ask-voice-wave i,#ask-sourav .ask-form .ask-mic[aria-pressed="true"]{animation:none!important}}
+
+/* Mobile-first chat viewport, keyboard and touch ergonomics */
+#ask-sourav .ask-panel{min-width:0;max-width:calc(100vw - 24px);height:min(740px,calc(var(--ask-vh,100dvh) - 108px));}
+#ask-sourav .ask-log,#ask-sourav .ask-log>*{min-width:0;flex-shrink:0}
+#ask-sourav .ask-log{flex-shrink:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#ask-sourav .ask-message,#ask-sourav .ask-answer-content,#ask-sourav .ask-card-action,#ask-sourav .ask-card-source{overflow-wrap:anywhere;word-break:normal}
+#ask-sourav .ask-form{display:flex;align-items:center;min-width:0}
+#ask-sourav .ask-form input{flex:1 1 0;width:0;min-width:0;font-size:16px;min-height:44px}
+#ask-sourav .ask-form button{flex:0 0 44px;min-width:44px;min-height:44px}
+#ask-sourav .ask-window-actions button{width:44px;height:44px;min-width:44px;touch-action:manipulation}
+#ask-sourav .ask-reply-action,#ask-sourav .ask-card-action,#ask-sourav .ask-semantic-confirm,#ask-sourav .ask-semantic-decline,#ask-sourav .ask-source-details summary{min-height:44px}
+#ask-sourav .ask-source-details summary{padding-block:11px}
+#ask-sourav .ask-language{min-height:44px;font-size:16px}
+#ask-sourav .ask-language-row{flex-wrap:nowrap;min-width:0}
+#ask-sourav .ask-voice-status{min-width:0;overflow-wrap:anywhere}
+#ask-sourav .ask-semantic-toggle{height:44px;min-height:44px;width:48px;border:0;background:transparent!important;box-shadow:none}
+#ask-sourav .ask-semantic-toggle:before{content:"";position:absolute;inset:9px 2px;border-radius:20px;background:#334155;border:1px solid #94a3b8}
+#ask-sourav .ask-semantic-toggle[data-state="on"]:before{background:#047857;border-color:#86efac}
+#ask-sourav .ask-semantic-toggle[data-state="loading"]:before{background:#6d28d9;border-color:#c4b5fd}
+#ask-sourav .ask-semantic-knob{top:13px;left:6px}
+#ask-sourav .ask-semantic-toggle[aria-checked="true"] .ask-semantic-knob{transform:translateX(18px)}
+#ask-sourav .ask-note-premium{max-height:min(180px,30dvh);overflow:auto;overscroll-behavior:contain}
+#ask-sourav.ask-expanded .ask-panel{inset:auto;top:calc(var(--ask-vtop,0px) + 12px);left:calc(var(--ask-vleft,0px) + 12px);width:calc(var(--ask-vw,100vw) - 24px);height:calc(var(--ask-vh,100dvh) - 24px);max-width:none;max-height:none}
+#ask-sourav.ask-expanded .ask-language-row,#ask-sourav.ask-expanded .ask-note-premium{padding-inline:max(10px,calc((100% - 800px)/2))}
+@media(max-width:600px),(max-height:500px) and (pointer:coarse){
+ #ask-sourav.ask-expanded .ask-panel{top:var(--ask-vtop,0px);left:var(--ask-vleft,0px);width:var(--ask-vw,100vw);height:var(--ask-vh,100dvh);border:0;border-radius:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+ #ask-sourav .ask-expand{display:none!important}
+ #ask-sourav .ask-head{padding:8px 10px;gap:8px}
+ #ask-sourav .ask-suggestions{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+ #ask-sourav .ask-suggestions button{flex:0 0 auto;min-height:44px}
+ #ask-sourav .ask-note-premium>strong,#ask-sourav .ask-note-grounding{display:none}
+ #ask-sourav .ask-note-premium>a{min-height:44px;display:grid;place-items:center}
+ #ask-sourav .ask-note-premium{padding:2px 10px}
+ #ask-sourav .ask-semantic-controls{padding-bottom:0;gap:1px}
+ #ask-sourav .ask-language-row{padding:2px 10px}
+ #ask-sourav .ask-log{padding:10px!important}
+ #ask-sourav.ask-keyboard .ask-suggestions,#ask-sourav.ask-keyboard .ask-note-premium{display:none!important}
+ #ask-sourav.ask-keyboard .ask-panel{padding-bottom:0}
+ #ask-sourav.ask-keyboard .ask-head .ask-ready{display:none}
+ #ask-sourav.ask-keyboard .ask-log{padding:6px!important}
+}
+@media(max-width:360px){
+ #ask-sourav .ask-head .ask-orb{width:30px;height:30px}
+ #ask-sourav .ask-head .ask-heading h2{font-size:15px}
+ #ask-sourav .ask-head .ask-heading p{font-size:10px;overflow-wrap:anywhere}
+ #ask-sourav .ask-form{padding:6px;gap:4px}
+ #ask-sourav .ask-language-row{padding-inline:6px;gap:5px}
+ #ask-sourav .ask-reply-topic{font-size:12px}
+}
+@media(max-height:360px) and (pointer:coarse){
+ #ask-sourav .ask-head .ask-heading p,#ask-sourav .ask-ready,#ask-sourav .ask-suggestions{display:none}
+ #ask-sourav .ask-note-premium{max-height:22dvh}
+}
