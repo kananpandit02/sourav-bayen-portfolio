@@ -665,3 +665,21 @@ body:has(#ask-sourav .ask-panel:not([hidden])) .sb-ann-toast{display:none}
 @media(max-width:480px){nav.aurora-nav .sb-ann-bell{order:2}.sb-ann-panel{top:100px}}
 @media(prefers-reduced-motion:reduce){.sb-ann-toast{animation:none}}
 @media print{.sb-ann-bar,.sb-ann-panel,.sb-ann-toast,.sb-ann-bell{display:none!important}}
+
+
+/* Animated global announcement marquee */
+.sb-ann-bar{justify-content:space-between;background:linear-gradient(105deg,#102747,#38206b 48%,#192c4e);gap:10px}
+.sb-ann-mark{background:linear-gradient(115deg,#5b21b6,#9333ea);padding:7px 11px;border:1px solid #c4b5fd77;border-radius:7px;color:#fff0c8}
+.sb-ann-summary{display:block;flex:1;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent)}
+.sb-ann-track{display:flex;width:max-content;animation:sb-ann-marquee 28s linear infinite;will-change:transform}
+.sb-ann-line{display:flex;flex:none;align-items:center;gap:14px;padding-right:52px;white-space:nowrap}
+.sb-ann-summary .sb-ann-line strong{color:#ffdf85;font-size:13px;font-weight:800}
+.sb-ann-summary .sb-ann-line .sb-ann-message{display:inline;color:#9ff3ff;font-size:13px;font-weight:650}
+.sb-ann-summary .sb-ann-line .sb-ann-separator{display:inline;color:#f0abfc;font-size:15px}
+.sb-ann-bar:hover .sb-ann-track,.sb-ann-bar:focus-within .sb-ann-track,.sb-ann-bar.sb-ann-paused .sb-ann-track{animation-play-state:paused}
+.sb-ann-pause{flex:none;display:grid;place-items:center;width:28px;height:30px;border:1px solid #ffffff25;border-radius:8px;background:#ffffff12;color:#fff;font:700 13px system-ui;cursor:pointer}
+.sb-ann-pause:focus-visible{outline:2px solid #f5ce83;outline-offset:2px}
+@keyframes sb-ann-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:760px){.sb-ann-bar{gap:6px;padding:6px 8px}.sb-ann-mark{font-size:0;padding:5px 7px}.sb-ann-summary .sb-ann-line strong,.sb-ann-summary .sb-ann-line .sb-ann-message{font-size:12px}.sb-ann-line{gap:10px;padding-right:30px}.sb-ann-bar .sb-ann-link{max-width:80px;white-space:normal;line-height:1.1}.sb-ann-pause,.sb-ann-bar .sb-ann-close{width:26px;height:28px}}
+@media(prefers-reduced-motion:reduce){.sb-ann-track{animation:none;width:auto}.sb-ann-line{white-space:normal;flex-wrap:wrap;padding:0;gap:5px}.sb-ann-line[aria-hidden="true"],.sb-ann-pause{display:none}.sb-ann-summary{mask-image:none}}
+@media print{.sb-ann-bar{display:none!important}}
