@@ -78,6 +78,32 @@ const localWords={"Glad to hear that!":["শুনে ভালো লাগল!
 
 function voiceLocale(lang){return ({en:"en-IN",bn:"bn-IN",hi:"hi-IN"})[lang]||"en-IN"}
 function questionLanguage(q,preferred="auto"){if(preferred!=="auto")return ["en","bn","hi"].includes(preferred)?preferred:"en";return /[\u0980-\u09ff]/u.test(q)?"bn":/[\u0900-\u097f]/u.test(q)?"hi":"en"}
+function conversationIntent(raw){
+const s=String(raw).normalize("NFKC").replace(/[\u200b\u200c\u200d\ufeff]/g,"").toLowerCase().replace(/[’‘]/g,"'").replace(/[\p{Extended_Pictographic}\uFE0F]/gu," ").replace(/[!?.,।？！;:]+/g," ").trim().replace(/\s+/g," ");
+// Whole-message patterns only: never strip arbitrary academic words or use fuzzy substring matching.
+const q=s.replace(/ (?:sourav(?: ai)?|bro|dada|didi|sir|madam|দাদা|দিদি|স্যার|भाई|सर|मैम)$/u,"");
+if(/^(?:(?:hi+|h+i+|he+y+|he+l+o+|h[ai]ya|হাই|হ্যালো|নমস্কার|नमस्ते|नमस्कार|हैलो|हाय) )?(?:how (?:are you(?: doing)?|is it going|are things)|how r u|how are u|how r you|what's up|whats up|কেমন আছো|কেমন আছেন|ভালো আছো|ভালো আছেন|ভাল আছো|কেমন চলছে|कैसे हो|कैसे हैं|आप कैसे हैं|तुम कैसे हो|kaise ho|kaise hain|kemon acho|kemon achen)$/.test(q))return "wellbeing";
+if(/^(?:b+y+e+(?: b+y+e+)?|go+d ?b+y+e+|gud ?bye+|goodby|goodbey|see (?:you|u)(?: (?:later|soon|tomorrow|again))?|c ya|cya|take care|good night|gud night|gn|বিদায়|বিদায়|বাই+|আবার দেখা হবে|আবার কথা হবে|শুভ রাত্রি|ভালো থেকো|ভালো থাকবেন|अलविदा|बाय|बाय बाय|फिर मिलेंगे|शुभ रात्रि|अपना ख्याल रखना|phir milenge|abar dekha hobe|bhalo theko)$/.test(q))return "farewell";
+if(/^(?:th+a+n+k+s+|thank(?:s| you)(?: (?:very much|so much|a lot))?|thx|ty|thanx|thankyou|thank u|tq|ধন্যবাদ|অনেক ধন্যবাদ|আপনাকে ধন্যবাদ|তোমাকে ধন্যবাদ|শুকরিয়া|धन्यवाद|बहुत धन्यवाद|शुक्रिया|बहुत शुक्रिया|dhonnobad|dhanyabad|dhanyavaad|shukriya)(?: (?:thanks|ধন্যবাদ|धन्यवाद))?$/.test(q))return "thanks";
+if(/^(?:h+i+|he+y+|he+l+o+|hiya|hlo|helo|hii+|namaste|namaskar|নমস্কার|নমস্তে|হ্যালো|হাই|नमस्ते|नमस्कार|हैलो|हाय|(?:good|gud) (?:morning|afternoon|evening)|gm|শুভ সকাল|শুভ সন্ধ্যা|শুভ অপরাহ্ন|सुप्रभात|शुभ संध्या)$/.test(q))return "greeting";
+if(/^(?:go+d+|ni+ce+|gre+at+|awe+some+|excellent|wonderful|amazing|cool|perfect|superb|fantastic|very good|well done|good job|nice work|that's great|that is great|i(?:'m| am) (?:fine|good|great|doing well|okay|ok)|ভালো|ভাল|খুব ভালো|দারুণ|অসাধারণ|চমৎকার|আমি ভালো আছি|अच्छा|बहुत अच्छा|बढ़िया|बहुत बढ़िया|शानदार|मैं ठीक हूँ|मैं ठीक हूं|bhalo|valo|khub bhalo|bahut accha|bahut achha|accha hai|achha hai)$/.test(q))return "positive";
+if(/^(?:ye+s+|ye+a+h+|yep|yup|yessir|o+k+(?:a+y+)?|okey|okk|sure|alright|all right|of course|fine|got it|understood|ঠিক আছে|হ্যাঁ|হ্যা|আচ্ছা|বুঝেছি|अच्छा ठीक है|ठीक है|हाँ|हां|जी हाँ|समझ गया|समझ गई|accha|achha|acha|accha thik ache|thik ache|thik achhe|theek hai|thik hai|haan|ha|hya|okay fine)$/.test(q))return "confirm";
+if(/^(?:no+|nope|nah|not now|no thanks|no thank you|not helpful|not good|bad|wrong|incorrect|i don't understand|i do not understand|না|না ধন্যবাদ|ভালো নয়|ভালো নয়|বুঝিনি|ভুল|नहीं|नही|नहीं धन्यवाद|गलत|समझ नहीं आया|nahi|nahin|na|bujhini)$/.test(q))return "negative";
+if(/^(?:sorry|so sorry|my apologies|দুঃখিত|মাফ করবেন|माफ़ कीजिए|माफ कीजिए|माफ करना)$/.test(q))return "apology";
+return null;
+}
+function casualPresentation(intent){
+const entries={
+greeting:["greeting","👋","Hello! Great to see you.","Explore Sourav’s academic journey. What would you like to know?"],
+wellbeing:["greeting","👋","Hello! Great to see you.","I’m ready to help! How are you? Ask me about Sourav’s academic journey."],
+farewell:["farewell","✦","See you again!","Thanks for visiting Sourav’s portfolio."],
+thanks:["thanks","♡","You’re welcome!","Feel free to explore more of Sourav’s academic journey."],
+positive:["thanks","✦","Glad to hear that!","Is there anything else you’d like to explore?"],
+confirm:["thanks","✓","Of course!","What would you like to explore?"],
+negative:["profile","✦","Understood.","If you’d like, tell me what you want clarified about Sourav’s academic profile."],
+apology:["thanks","♡","No worries!","Feel free to ask another question."]};
+return entries[intent]||null;
+}
 function localText(text,lang){return localWords[text]?.[lang==="bn"?0:lang==="hi"?1:-1]||text}
 function localHit(hit,lang){
 if(!localRecords[lang])return hit.text;
@@ -195,32 +221,6 @@ let hits=[],missing=[],ctx=contextIds;
 for(const part of q.split(/(?:[?;]\s*|\s+(?:and also|as well as|also)\s+|\s+and\s+(?=(?:what|who|where|when|how|his|your|contact|mobile|phone|email|salary|age|gate|iit jam|research|education|teaching|skills|academic email|personal email)\b))/i)){if(!part.trim())continue;const x=resolvePart(part,ctx);hits.push(...x.hits);missing.push(...x.missing);if(x.hits.length)ctx=[...new Set(x.hits.map(h=>h.id))]}
 hits=[...new Map(hits.map(h=>[h.text,h])).values()];contextIds=hits.length?[...new Set(hits.map(h=>h.id))]:[];return {hits,missing}}
 
-function conversationIntent(raw){
-const s=String(raw).normalize("NFKC").replace(/[\u200b\u200c\u200d\ufeff]/g,"").toLowerCase().replace(/[’‘]/g,"'").replace(/[\p{Extended_Pictographic}\uFE0F]/gu," ").replace(/[!?.,।？！;:]+/g," ").trim().replace(/\s+/g," ");
-// Whole-message patterns only: never strip arbitrary academic words or use fuzzy substring matching.
-const q=s.replace(/ (?:sourav(?: ai)?|bro|dada|didi|sir|madam|দাদা|দিদি|স্যার|भाई|सर|मैम)$/u,"");
-if(/^(?:(?:hi+|h+i+|he+y+|he+l+o+|h[ai]ya|হাই|হ্যালো|নমস্কার|नमस्ते|नमस्कार|हैलो|हाय) )?(?:how (?:are you(?: doing)?|is it going|are things)|how r u|how are u|how r you|what's up|whats up|কেমন আছো|কেমন আছেন|ভালো আছো|ভালো আছেন|ভাল আছো|কেমন চলছে|कैसे हो|कैसे हैं|आप कैसे हैं|तुम कैसे हो|kaise ho|kaise hain|kemon acho|kemon achen)$/.test(q))return "wellbeing";
-if(/^(?:b+y+e+(?: b+y+e+)?|go+d ?b+y+e+|gud ?bye+|goodby|goodbey|see (?:you|u)(?: (?:later|soon|tomorrow|again))?|c ya|cya|take care|good night|gud night|gn|বিদায়|বিদায়|বাই+|আবার দেখা হবে|আবার কথা হবে|শুভ রাত্রি|ভালো থেকো|ভালো থাকবেন|अलविदा|बाय|बाय बाय|फिर मिलेंगे|शुभ रात्रि|अपना ख्याल रखना|phir milenge|abar dekha hobe|bhalo theko)$/.test(q))return "farewell";
-if(/^(?:th+a+n+k+s+|thank(?:s| you)(?: (?:very much|so much|a lot))?|thx|ty|thanx|thankyou|thank u|tq|ধন্যবাদ|অনেক ধন্যবাদ|আপনাকে ধন্যবাদ|তোমাকে ধন্যবাদ|শুকরিয়া|धन्यवाद|बहुत धन्यवाद|शुक्रिया|बहुत शुक्रिया|dhonnobad|dhanyabad|dhanyavaad|shukriya)(?: (?:thanks|ধন্যবাদ|धन्यवाद))?$/.test(q))return "thanks";
-if(/^(?:h+i+|he+y+|he+l+o+|hiya|hlo|helo|hii+|namaste|namaskar|নমস্কার|নমস্তে|হ্যালো|হাই|नमस्ते|नमस्कार|हैलो|हाय|(?:good|gud) (?:morning|afternoon|evening)|gm|শুভ সকাল|শুভ সন্ধ্যা|শুভ অপরাহ্ন|सुप्रभात|शुभ संध्या)$/.test(q))return "greeting";
-if(/^(?:go+d+|ni+ce+|gre+at+|awe+some+|excellent|wonderful|amazing|cool|perfect|superb|fantastic|very good|well done|good job|nice work|that's great|that is great|i(?:'m| am) (?:fine|good|great|doing well|okay|ok)|ভালো|ভাল|খুব ভালো|দারুণ|অসাধারণ|চমৎকার|আমি ভালো আছি|अच्छा|बहुत अच्छा|बढ़िया|बहुत बढ़िया|शानदार|मैं ठीक हूँ|मैं ठीक हूं|bhalo|valo|khub bhalo|bahut accha|bahut achha|accha hai|achha hai)$/.test(q))return "positive";
-if(/^(?:ye+s+|ye+a+h+|yep|yup|yessir|o+k+(?:a+y+)?|okey|okk|sure|alright|all right|of course|fine|got it|understood|ঠিক আছে|হ্যাঁ|হ্যা|আচ্ছা|বুঝেছি|अच्छा ठीक है|ठीक है|हाँ|हां|जी हाँ|समझ गया|समझ गई|accha|achha|acha|accha thik ache|thik ache|thik achhe|theek hai|thik hai|haan|ha|hya|okay fine)$/.test(q))return "confirm";
-if(/^(?:no+|nope|nah|not now|no thanks|no thank you|not helpful|not good|bad|wrong|incorrect|i don't understand|i do not understand|না|না ধন্যবাদ|ভালো নয়|ভালো নয়|বুঝিনি|ভুল|नहीं|नही|नहीं धन्यवाद|गलत|समझ नहीं आया|nahi|nahin|na|bujhini)$/.test(q))return "negative";
-if(/^(?:sorry|so sorry|my apologies|দুঃখিত|মাফ করবেন|माफ़ कीजिए|माफ कीजिए|माफ करना)$/.test(q))return "apology";
-return null;
-}
-function casualPresentation(intent){
-const entries={
-greeting:["greeting","👋","Hello! Great to see you.","Explore Sourav’s academic journey. What would you like to know?"],
-wellbeing:["greeting","👋","Hello! Great to see you.","I’m ready to help! How are you? Ask me about Sourav’s academic journey."],
-farewell:["farewell","✦","See you again!","Thanks for visiting Sourav’s portfolio."],
-thanks:["thanks","♡","You’re welcome!","Feel free to explore more of Sourav’s academic journey."],
-positive:["thanks","✦","Glad to hear that!","Is there anything else you’d like to explore?"],
-confirm:["thanks","✓","Of course!","What would you like to explore?"],
-negative:["profile","✦","Understood.","If you’d like, tell me what you want clarified about Sourav’s academic profile."],
-apology:["thanks","♡","No worries!","Feel free to ask another question."]};
-return entries[intent]||null;
-}
 function casualReply(q){const intent=conversationIntent(q);if(intent){const p=casualPresentation(intent);return p[2]+" "+p[3]}const normalized=q.toLowerCase().trim().replace(/[!?.,]+$/g,"").trim();if(/^(what can you do|help|who are you|what are you)$/.test(normalized))return "I’m Sourav AI, a CV-based academic assistant. I can help you explore Sourav’s qualifications, teaching roles, research projects, exam ranks and skills.";return null;}
 
 // Optional local semantic model: explicit opt-in, no inference API.
@@ -328,7 +328,7 @@ const replyTopics=[["🎓 Education","What is his education?","education"],["�
 function renderTopics(el,lang="en"){const grid=answerNode("div","ask-reply-topics");for(const [label,q,theme] of replyTopics){const b=answerNode("button","ask-reply-topic",label.replace(/(Education|Research|Teaching|Achievements|Skills|Contact)$/,x=>localText(x,lang)));b.type="button";b.dataset.theme=theme;b.addEventListener("click",()=>answer(q));grid.append(b)}el.append(grid)}
 function renderAnswer(result,q,lang="en"){
 const hits=result.hits,el=message("","bot");
-el.classList.add("ask-rich-answer");const [theme,symbol,rawTitle,rawDescription]=replyPresentation(result,nativeQuestion(q)||q);const title=localText(rawTitle,lang),description=localText(rawDescription,lang);el.dataset.replyTheme=theme;
+el.classList.add("ask-rich-answer");const [theme,symbol,rawTitle,rawDescription]=replyPresentation(result,conversationIntent(q)?q:(nativeQuestion(q)||q));const title=localText(rawTitle,lang),description=localText(rawDescription,lang);el.dataset.replyTheme=theme;
 const heading=answerNode("div","ask-reply-heading");const logo=answerNode("span","ask-reply-orb");logo.setAttribute("aria-hidden","true");const img=document.createElement("img");img.src="assets/sb-aurora.svg";img.alt="";img.width=27;img.height=27;logo.append(img);heading.append(logo,answerNode("strong","ask-reply-name","Sourav AI"));if(result.generativeMatch){const match=answerNode("span","ask-enhanced-match","✦ Local LLM Match");match.title="Matched on your device using Sourav 3.0; answer retrieved from the CV";heading.append(match)}if(result.enhancedMatch){const match=answerNode("span","ask-enhanced-match","✦ Enhanced Match");match.title="Matched using the on-device semantic model";heading.append(match)}el.append(heading);
 const hero=answerNode("div","ask-reply-hero");hero.append(answerNode("strong","ask-reply-title",symbol+" "+title),answerNode("p","ask-reply-intro",description));el.append(hero);
 if(result.casual||result.reset){if(["greeting","profile"].includes(theme))renderTopics(el,lang);addReplyActions(el,title+"\n"+description,lang);return el}
@@ -448,7 +448,7 @@ function historyTitle(q){return Array.from(String(q).trim().replace(/\s+/g," "))
 function historyMatches(chat,q){const needle=q.normalize("NFKC").toLowerCase().trim();return !needle||[chat.title,...chat.turns.map(t=>t.q)].some(v=>v.normalize("NFKC").toLowerCase().includes(needle))}
 function cleanVersion(v,developer){if(!v||!developer&&!Array.isArray(v.result?.hits))return null;const base=historyClean({id:"version",title:"version",turns:[{q:"version",lang:"en",developer,result:v.result,context:v.context,feedback:v.feedback}]});const t=base?.turns[0];return t?{result:t.result,context:t.context,feedback:t.feedback}:null}
 function historyClean(raw){if(!raw||typeof raw.id!=="string"||!Array.isArray(raw.turns))return null;const turns=raw.turns.slice(0,200).filter(t=>t&&typeof t.q==="string"&&["en","bn","hi"].includes(t.lang)&& (t.developer===true||Array.isArray(t.result?.hits))).map(t=>({q:t.q.slice(0,300),lang:t.lang,developer:t.developer===true,result:t.developer?null:{hits:t.result.hits.filter(h=>h&&Number.isInteger(h.id)&&h.id>=0&&h.id<records.length&&typeof h.text==="string").map(h=>({id:h.id,section:records[h.id].section,text:h.text.slice(0,4000)})),missing:Array.isArray(t.result.missing)?t.result.missing.filter(x=>typeof x==="string").slice(0,20):[],casual:typeof t.result.casual==="string"?t.result.casual.slice(0,1000):null,reset:t.result.reset===true,enhancedMatch:t.result.enhancedMatch===true,generativeMatch:t.result.generativeMatch===true},versions:Array.isArray(t.versions)?t.versions.slice(0,12).map(v=>cleanVersion(v,t.developer===true)).filter(Boolean):[],versionIndex:Number.isInteger(t.versionIndex)?Math.max(0,Math.min(11,t.versionIndex)):0,feedback:["up","down"].includes(t.feedback)?t.feedback:null,priorContext:Array.isArray(t.priorContext)?t.priorContext.filter(i=>Number.isInteger(i)&&i>=0&&i<records.length):null,context:Array.isArray(t.context)?t.context.filter(i=>Number.isInteger(i)&&i>=0&&i<records.length):[]}));for(const t of turns){if(t.versions.length)t.versionIndex=Math.min(t.versionIndex,t.versions.length-1);else t.versionIndex=0}return {id:raw.id,title:historyTitle(raw.title),updated:Number(raw.updated)||0,turns}}
-function historyText(chat){return chat.title+"\n\n"+chat.turns.map(t=>"You: "+t.q+"\nSourav AI: "+(t.developer?developerProfile[t.lang].intro+"\n"+developerProfile[t.lang].skills.join("\n")+"\nhttps://kananpanditportfolio.netlify.app/\nhttps://github.com/kananpandit02":t.result.hits.map(h=>localHit(h,t.lang)).join("\n")+(t.result.missing.length?"\nNot specified in CV: "+t.result.missing.join("; "):"")+(t.result.casual||"")+(t.result.reset?"\nConversation context reset.":"")||fallbackText)).join("\n\n")}
+function historyText(chat){return chat.title+"\n\n"+chat.turns.map(t=>"You: "+t.q+"\nSourav AI: "+(t.developer?developerProfile[t.lang].intro+"\n"+developerProfile[t.lang].skills.join("\n")+"\nhttps://kananpanditportfolio.netlify.app/\nhttps://github.com/kananpandit02":t.result.hits.map(h=>localHit(h,t.lang)).join("\n")+(t.result.missing.length?"\nNot specified in CV: "+t.result.missing.join("; "):"")+(t.result.casual?(()=>{const p=replyPresentation(t.result,conversationIntent(t.q)?t.q:(nativeQuestion(t.q)||t.q));return localText(p[2],t.lang)+"\n"+localText(p[3],t.lang)})():"")+(t.result.reset?"\nConversation context reset.":"")||fallbackText)).join("\n\n")}
 let historyDB=null,historyEnabled=false,historyReady=false,historyChats=[],historyActive=null,historyChain=Promise.resolve(),historyError="";
 function historyPrivacyWrite(enable,chat){return new Promise((resolve,reject)=>{const tx=historyDB.transaction(["chats","settings"],"readwrite");const chats=tx.objectStore("chats");if(!enable)chats.clear();else if(chat)chats.put(chat);tx.objectStore("settings").put(enable,"enabled");tx.oncomplete=resolve;tx.onerror=tx.onabort=()=>reject(tx.error||Error("Privacy setting could not be saved"))})}
 function historyOpenDB(){return new Promise((resolve,reject)=>{if(!window.indexedDB){reject(Error("IndexedDB unavailable"));return}const req=window.indexedDB.open("sourav-ai-history",1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains("chats"))req.result.createObjectStore("chats",{keyPath:"id"});if(!req.result.objectStoreNames.contains("settings"))req.result.createObjectStore("settings")};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error("Storage blocked"))})}
