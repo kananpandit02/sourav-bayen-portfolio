@@ -22,4 +22,4 @@ const mobile=matchMedia('(max-width:1120px)');links.id='site-navigation';const t
 
 ;(()=>{const s=document.createElement("script");s.src="portfolio-tools.js?v=5.0.5";document.head.append(s)})();
 
-;(()=>{const s=document.createElement("script");s.src="announcements.js?v=1.0.0";document.head.append(s)})();
+;(()=>{const s=document.createElement("script");s.src="announcements.js?v=2.0.0";document.head.append(s)})();
