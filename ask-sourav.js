@@ -368,7 +368,7 @@ else if(active)actions.append(activationAction("Cancel setup",()=>activationSet(
 else if(activationState==="warning")actions.append(activationAction("Continue Download",()=>activationSet("loading"),"primary"),activationAction("Cancel & Return to Sourav 1.0",activationAbort,"danger"));
 else if(activationState==="ready")actions.append(activationAction("Start Conversation",activationClose,"primary"));
 else actions.append(activationAction("Retry Setup",()=>activationSet("consent"),"primary"),activationAction("Use Sourav 1.0",activationClose));
-activationBody.append(actions,answerNode("small","ask-popup-footer","Private · On-device · No API key"));(active?h:actions.querySelector("button"))?.focus({preventScroll:true});
+activationBody.append(actions,answerNode("small","ask-popup-footer","Personalized Intelligence · Academic Excellence"));(active?h:actions.querySelector("button"))?.focus({preventScroll:true});
 }
 
 const welcomeTemplate=log.querySelector(".ask-welcome-aurora").cloneNode(true);renderTopics(log.querySelector(".ask-start-topics"));root.querySelector(".ask-expand").addEventListener("click",()=>{if(!mobileChat())setExpanded(!root.classList.contains("ask-expanded"))});root.querySelector(".ask-new").addEventListener("click",newChat);initVoice();root.querySelector(".ask-heading").prepend(settingsButton);semanticSwitch();root.querySelector("form").addEventListener("submit",e=>{e.preventDefault();answer(input.value)});})();
