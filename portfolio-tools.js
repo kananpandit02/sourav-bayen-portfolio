@@ -1,14 +1,14 @@
 /* Shared portfolio utilities: local preferences, global page count, sharing. */
 (()=>{"use strict";
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}}};
-const base=new URL("./",location.href),home=new URL("index.html",base).href;
+const base=new URL("https://souravbayen.netlify.app/"),home=base.href;
 const nav=document.querySelector("nav.aurora-nav");if(!nav)return;
 const tools=document.createElement("div");tools.className="portfolio-tools";
 const theme=document.createElement("button");theme.type="button";theme.className="portfolio-tool";theme.setAttribute("aria-label","Switch colour theme");
 function setTheme(t){document.documentElement.dataset.theme=t;theme.textContent=t==="dark"?"☀ Light":"☾ Dark";theme.setAttribute("aria-pressed",String(t==="dark"));store.set("sb-theme",t)}
 setTheme(store.get("sb-theme")==="dark"?"dark":"light");theme.onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");tools.append(theme);
 const lang=document.createElement("select");lang.className="portfolio-language";lang.setAttribute("aria-label","Translate website");for(const [v,t] of [["en","English"],["bn","বাংলা"],["hi","हिन्दी"]]){const o=document.createElement("option");o.value=v;o.textContent=t;lang.append(o)}
-lang.addEventListener("change",()=>{if(lang.value!=="en"){const u=new URL("https://translate.google.com/translate");u.searchParams.set("sl","en");u.searchParams.set("tl",lang.value);u.searchParams.set("u",location.href.split("#")[0]);window.open(u.href,"_blank","noopener,noreferrer");lang.value="en"}});tools.append(lang);nav.insertBefore(tools,nav.querySelector(".links"));
+lang.addEventListener("change",()=>{if(lang.value!=="en"){const u=new URL("https://translate.google.com/translate");u.searchParams.set("sl","en");u.searchParams.set("tl",lang.value);u.searchParams.set("u",new URL(location.pathname.split("/").pop()||"",base).href);window.open(u.href,"_blank","noopener,noreferrer");lang.value="en"}});tools.append(lang);nav.insertBefore(tools,nav.querySelector(".links"));
 
 /* One device-clock source, two synchronized Indian Standard Time displays. */
 if(!document.querySelector(".sb-clock-strip")){
