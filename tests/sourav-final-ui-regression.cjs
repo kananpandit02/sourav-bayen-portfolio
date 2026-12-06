@@ -2,7 +2,7 @@ function runDeveloperTests(js,css){const api=new Function(js.slice(js.indexOf("c
 for(const q of ["Who developed you?","Who created this website?","Who is your developer?","Who built this chatbot?","Who designed Sourav AI?","Who is Kanan Pandit?","তোমাকে কে তৈরি করেছে?","তোমার ডেভেলপার কে?","আপনাকে কে তৈরি করেছেন","এই ওয়েবসাইট কে তৈরি করেছে","तुम्हें किसने बनाया है?","आपका डेवलपर कौन है?","इस वेबसाइट को किसने बनाया है?"])check(q,api.developerQuestion(q));
 for(const q of ["Who is Sourav?","Who supervised his research?","What is his salary?","সৌরভের ফোন নম্বর কী","सौरव की शिक्षा क्या है","Who developed his MSc project?","Who is your developer and what is his salary?"])check("not developer: "+q,!api.developerQuestion(q));
 for(const lang of ["en","bn","hi"]){const p=api.developerProfile[lang];check(lang+" fields",!!p.title&&!!p.role&&p.skills.length===6&&!!p.credit);check(lang+" no CV attribution",!p.intro.includes("CV"))}
-check("separate developer routing",js.includes("if(developerQuestion(q)){renderDeveloper(lang);scrollBottom();return}"));
+check("separate developer routing",js.includes("if(developerQuestion(q)){renderDeveloper(lang);historyRecord(q,lang,null,true);scrollBottom();return}"));
 check("profile not in academic records",!js.slice(js.indexOf("const records="),js.indexOf("/* Deterministic")).includes("Kanan Pandit"));
 check("portfolio link",js.includes("https://kananpanditportfolio.netlify.app/"));check("GitHub link",js.includes("https://github.com/kananpandit02"));
 check("duplicate shortcuts removed",!js.includes('class="ask-suggestions"')&&!js.includes("suggestions.append(b)"));
