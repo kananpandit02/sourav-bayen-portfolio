@@ -464,3 +464,35 @@ html[data-theme="dark"] #ask-sourav :is(button,a,input,select,summary):focus-vis
 #ask-sourav .ask-activation-subtitle{font-size:13px}
 @media(max-width:600px){#ask-sourav .ask-reply-actions button{min-height:44px}#ask-sourav .ask-mode-choice{min-height:48px}#ask-sourav .ask-intelligence-panel{max-height:40dvh}}
 @media(prefers-reduced-motion:reduce){#ask-sourav *,#ask-sourav *:before,#ask-sourav *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Browser-only premium activation dialog; independent of page light/dark theme. */
+#ask-sourav .ask-activation-dialog{--activation-accent:#67e8f9;position:fixed;inset:0;margin:auto;width:min(440px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);padding:0;overflow:auto;overscroll-behavior:contain;border:1px solid #64748b;border-radius:24px;background:#161b30;color:#f1f5ff;color-scheme:dark;box-shadow:0 24px 100px #0009;box-sizing:border-box}
+#ask-sourav .ask-activation-dialog:not([open]){display:none}
+#ask-sourav .ask-activation-dialog[data-mode="advanced"]{--activation-accent:#c4b5fd}
+#ask-sourav .ask-activation-dialog::backdrop{background:#080b17c9;backdrop-filter:blur(7px)}
+#ask-sourav .ask-activation-body{display:flex;flex-direction:column;align-items:stretch;gap:13px;padding:22px;min-width:0;text-align:center;font:14px/1.5 system-ui,sans-serif}
+#ask-sourav .ask-popup-orb{position:relative;isolation:isolate;display:grid;place-items:center;width:112px;height:112px;margin:0 auto;border-radius:50%;background:conic-gradient(var(--activation-accent) var(--ring-progress,25%),#343b54 0);color:var(--activation-accent);font-size:52px;line-height:1;flex:none}
+#ask-sourav .ask-popup-orb:before{content:"";position:absolute;inset:4px;border-radius:50%;background:radial-gradient(circle,#31304e,#161b30 75%);z-index:-1}
+#ask-sourav .ask-popup-orb:after{content:"";position:absolute;inset:13px;border-radius:50%;border:1px dashed #a78bfa66;pointer-events:none}
+#ask-sourav .ask-popup-indeterminate:after{animation:ask-activation-spin 4s linear infinite}
+@keyframes ask-activation-spin{to{transform:rotate(360deg)}}
+#ask-sourav .ask-popup-brand{font-size:26px;line-height:1.2;color:var(--activation-accent)}
+#ask-sourav .ask-popup-subtitle{font-size:10px;letter-spacing:1.3px;color:#cbd5e1}
+#ask-sourav .ask-popup-heading{margin:3px 0 0;color:#f1f5ff;font:750 21px/1.3 system-ui,sans-serif}
+#ask-sourav .ask-popup-description{margin:0;color:#cbd5e1;font-size:13px;overflow-wrap:anywhere}
+#ask-sourav .ask-popup-progress-label{color:var(--activation-accent);font-weight:700;font-size:13px;text-align:left}
+#ask-sourav .ask-popup-progress{width:100%;height:9px;accent-color:var(--activation-accent)}
+#ask-sourav .ask-popup-stages{display:grid;gap:8px;padding:11px 0;border-block:1px solid #ffffff1c;text-align:left}
+#ask-sourav .ask-popup-stage{display:flex;gap:9px;align-items:center;font-size:12px;color:#a8b4cb}
+#ask-sourav .ask-popup-stage[data-state="done"]{color:#86efac}
+#ask-sourav .ask-popup-stage[data-state="active"]{color:var(--activation-accent);font-weight:700}
+#ask-sourav .ask-popup-stage-mark{width:16px;text-align:center;flex:none}
+#ask-sourav .ask-popup-warning{background:#382b1b;border:1px solid #9b712d;color:#fde68a;border-radius:11px;text-align:left;padding:11px;font-size:12px}
+#ask-sourav .ask-popup-actions{display:grid;gap:8px}
+#ask-sourav .ask-activation-action{min-height:44px;padding:9px 12px;border:1px solid #7784a2;border-radius:10px;background:#252e49;color:#f1f5ff;cursor:pointer;font:700 13px/1.35 system-ui,sans-serif}
+#ask-sourav .ask-activation-action.primary{background:#6d28d9;color:white;border-color:#c4b5fd}
+#ask-sourav .ask-activation-action.danger{background:#422332;border-color:#fb7185;color:#fecdd3}
+#ask-sourav .ask-activation-action:focus-visible{outline:3px solid #c4b5fd!important;outline-offset:2px}
+#ask-sourav .ask-popup-footer{padding-top:8px;border-top:1px solid #ffffff1c;color:#a8b4cb;font-size:11px}
+@media(max-width:380px),(max-height:650px){#ask-sourav .ask-activation-body{padding:15px;gap:9px}#ask-sourav .ask-popup-orb{width:80px;height:80px;font-size:38px}#ask-sourav .ask-popup-heading{font-size:18px}}
+@media(prefers-reduced-motion:reduce){#ask-sourav .ask-popup-indeterminate:after{animation:none!important}}
