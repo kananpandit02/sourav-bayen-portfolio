@@ -196,3 +196,43 @@ nav.aurora-nav .links a[data-nav="gallery"]{--nav-color:#67e8f9;--nav-glow:#06b6
 @keyframes sb-ai-welcome-flow{to{background-position:200% 0}}
 @media(max-width:380px){#ask-sourav .ask-log .ask-welcome-aurora{padding:10px}#ask-sourav .ask-welcome-head img{width:38px;height:38px}#ask-sourav .ask-welcome-head{gap:8px}#ask-sourav .ask-welcome-title{font-size:15px}}
 @media(prefers-reduced-motion:reduce){#ask-sourav .ask-log .ask-welcome-aurora,#ask-sourav .ask-welcome-line{animation:none!important}}
+
+/* Unified Aurora response styling: factual answers and conversational replies */
+#ask-sourav .ask-log .ask-rich-answer{--reply-accent:#c4b5fd;--reply-wash:#292347;box-sizing:border-box;align-self:stretch;max-width:100%;width:100%;min-width:0;padding:12px;border:1px solid #818cf866;border-radius:6px 17px 17px 17px;background:radial-gradient(ellipse at top left,#302654,#10152e 68%,#123449);color:#e0e7ff;box-shadow:0 4px 16px #312e8122;animation:sb-ai-welcome-in .35s ease-out both}
+#ask-sourav .ask-rich-answer[data-reply-theme="contact"],#ask-sourav .ask-rich-answer[data-reply-theme="thanks"]{--reply-accent:#86efac;--reply-wash:#16382f}
+#ask-sourav .ask-rich-answer[data-reply-theme="education"],#ask-sourav .ask-rich-answer[data-reply-theme="skills"]{--reply-accent:#93c5fd;--reply-wash:#203454}
+#ask-sourav .ask-rich-answer[data-reply-theme="research"]{--reply-accent:#67e8f9;--reply-wash:#153a49}
+#ask-sourav .ask-rich-answer[data-reply-theme="teaching"],#ask-sourav .ask-rich-answer[data-reply-theme="greeting"]{--reply-accent:#f9a8d4;--reply-wash:#452344}
+#ask-sourav .ask-rich-answer[data-reply-theme="award"],#ask-sourav .ask-rich-answer[data-reply-theme="fallback"]{--reply-accent:#fcd34d;--reply-wash:#3e3024}
+#ask-sourav .ask-rich-answer .ask-reply-name{color:#ddd6fe;font-size:13px;font-weight:800}
+#ask-sourav .ask-reply-hero{margin:10px 0 12px;padding:12px 10px;border-top:2px solid var(--reply-accent);border-radius:8px;background:linear-gradient(135deg,var(--reply-wash),#ffffff06)}
+#ask-sourav .ask-reply-hero .ask-reply-title{display:block;color:var(--reply-accent);font-weight:800;font-size:clamp(15px,4vw,18px);line-height:1.35;overflow-wrap:anywhere}
+#ask-sourav .ask-rich-answer .ask-reply-intro{color:#e0e7ff;font-size:12px;line-height:1.65;margin:6px 0 0}
+#ask-sourav .ask-rich-answer .ask-answer-card{background:linear-gradient(145deg,#ffffff0e,#ffffff05);border-color:#ffffff25;border-left:3px solid var(--reply-accent);box-shadow:none}
+#ask-sourav .ask-answer-card[data-theme="education"],#ask-sourav .ask-answer-card[data-theme="skills"]{--ink:#93c5fd;--accent:#93c5fd;--wash:#203454;--edge:#93c5fd44}
+#ask-sourav .ask-answer-card[data-theme="research"]{--ink:#67e8f9;--accent:#67e8f9;--wash:#153a49;--edge:#67e8f944}
+#ask-sourav .ask-answer-card[data-theme="teaching"]{--ink:#f9a8d4;--accent:#f9a8d4;--wash:#452344;--edge:#f9a8d444}
+#ask-sourav .ask-answer-card[data-theme="award"]{--ink:#fcd34d;--accent:#fcd34d;--wash:#3e3024;--edge:#fcd34d44}
+#ask-sourav .ask-answer-card[data-theme="contact"]{--ink:#86efac;--accent:#86efac;--wash:#16382f;--edge:#86efac44}
+#ask-sourav .ask-answer-card[data-theme="coursework"],#ask-sourav .ask-answer-card[data-theme="profile"]{--ink:#d8b4fe;--accent:#d8b4fe;--wash:#302654;--edge:#d8b4fe44}
+#ask-sourav .ask-rich-answer .ask-answer-card{border-left-color:var(--accent)}
+#ask-sourav .ask-rich-answer .ask-answer-category,#ask-sourav .ask-rich-answer .ask-fact{color:var(--ink)}
+#ask-sourav .ask-rich-answer .ask-answer-content{color:#f1f5f9;line-height:1.7}
+#ask-sourav .ask-rich-answer .ask-card-action{color:#a7f3d0;border-color:#86efac55;background:#16382f;min-height:40px;overflow-wrap:anywhere}
+#ask-sourav .ask-rich-answer .ask-card-action:hover{background:#225344}
+#ask-sourav .ask-rich-answer .ask-card-source{opacity:.9;text-decoration:underline;text-underline-offset:2px}
+#ask-sourav .ask-rich-answer .ask-answer-tools{border-color:#ffffff25}
+#ask-sourav .ask-rich-answer .ask-copy-answer,#ask-sourav .ask-rich-answer .ask-open-cv{color:#c4b5fd;min-height:40px}
+#ask-sourav .ask-rich-answer .ask-answer-notice{background:#3e3024;color:#fef3c7;border-color:#fcd34d55}
+#ask-sourav .ask-rich-answer .ask-answer-notice strong,#ask-sourav .ask-rich-answer .ask-answer-notice p{color:#fef3c7}
+#ask-sourav .ask-reply-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#ask-sourav .ask-reply-topic{--topic:#c4b5fd;min-width:0;min-height:44px;padding:8px 5px;border:1px solid var(--topic);border-radius:9px;background:#ffffff0b;color:var(--topic);font:700 12px/1.35 system-ui,sans-serif;cursor:pointer;overflow-wrap:anywhere}
+#ask-sourav .ask-reply-topic[data-theme="education"],#ask-sourav .ask-reply-topic[data-theme="skills"]{--topic:#93c5fd}
+#ask-sourav .ask-reply-topic[data-theme="research"]{--topic:#67e8f9}
+#ask-sourav .ask-reply-topic[data-theme="teaching"]{--topic:#f9a8d4}
+#ask-sourav .ask-reply-topic[data-theme="award"]{--topic:#fcd34d}
+#ask-sourav .ask-reply-topic[data-theme="contact"]{--topic:#86efac}
+#ask-sourav .ask-reply-topic:hover{background:#ffffff19}
+#ask-sourav .ask-rich-answer :focus-visible{outline:2px solid #67e8f9;outline-offset:2px}
+@media(max-width:380px){#ask-sourav .ask-log .ask-rich-answer{padding:8px}#ask-sourav .ask-reply-hero{padding:9px 8px}#ask-sourav .ask-reply-topic{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#ask-sourav .ask-log .ask-rich-answer{animation:none!important}}
