@@ -558,3 +558,16 @@ html[data-theme="dark"] #ask-sourav :is(button,a,input,select,summary):focus-vis
 body:has(#ask-sourav .ask-panel:not([hidden])) .back-top{right:auto;left:18px;bottom:18px}
 @media(max-width:600px){.back-top{right:20px;bottom:calc(max(12px,env(safe-area-inset-bottom,0px)) + 90px)}body:has(#ask-sourav .ask-panel:not([hidden])) .back-top{left:12px;bottom:max(12px,env(safe-area-inset-bottom,0px))}}
 @media(prefers-reduced-motion:reduce){#ask-sourav .ask-launch,#ask-sourav .ask-launch-label,#ask-sourav .ask-launch-dock,.back-top{transition:none!important}}
+
+
+/* Folded assistant micro-branding */
+#ask-sourav:not(.ask-launch-unfolded) .ask-launch-dock{margin-bottom:26px}
+#ask-sourav:not(.ask-launch-unfolded) .ask-launch-dock:after{content:"Ask AI";position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);border:1px solid #8b5cf6;border-radius:999px;background:#201b40;color:#fff;font:600 11px/19px system-ui,sans-serif;padding:0 9px;white-space:nowrap;pointer-events:none}
+#ask-sourav:not(.ask-launch-unfolded) .ask-fold{right:-3px;top:-5px;width:24px;height:24px;border-color:#b9a6ff;background:#25204c;color:#e9d5ff}
+#ask-sourav:not(.ask-launch-unfolded) .ask-fold span{font-size:0}
+#ask-sourav:not(.ask-launch-unfolded) .ask-fold span:after{content:"✦";font:600 17px/1 system-ui,sans-serif}
+#ask-sourav:not(.ask-launch-unfolded) .ask-launch-dock:before{content:"";position:absolute;right:1px;bottom:1px;width:10px;height:10px;box-sizing:border-box;background:#4ade80;border:2px solid #132c40;border-radius:50%;pointer-events:none;z-index:1}
+#ask-sourav:not(.ask-launch-unfolded):not(.ask-expanded) .ask-panel{bottom:102px}
+body:has(#ask-sourav:not(.ask-launch-unfolded)) .back-top{bottom:122px}
+body:has(#ask-sourav .ask-panel:not([hidden])) .back-top{bottom:18px}
+@media(max-width:600px){body:has(#ask-sourav:not(.ask-launch-unfolded)) .back-top{bottom:calc(max(12px,env(safe-area-inset-bottom,0px)) + 104px)}body:has(#ask-sourav .ask-panel:not([hidden])) .back-top{bottom:max(12px,env(safe-area-inset-bottom,0px))}}
