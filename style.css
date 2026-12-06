@@ -514,3 +514,20 @@ html[data-theme="dark"] #ask-sourav :is(button,a,input,select,summary):focus-vis
 #ask-sourav .ask-history-privacy input{width:20px;height:20px;flex:none;accent-color:#7c3aed}
 #ask-sourav .ask-history-status,#ask-sourav .ask-history-empty{font-size:12px;color:var(--chat-muted);margin:0;overflow-wrap:anywhere}
 @media(max-width:600px){#ask-sourav .ask-history-sidebar{width:min(330px,94%);border-radius:0}#ask-sourav .ask-history-sidebar button,#ask-sourav .ask-history-button{min-height:44px}#ask-sourav .ask-window-actions{gap:3px}#ask-sourav .ask-history-button{min-width:38px}}
+
+/* Phase 4/5 final response and device controls */
+#ask-sourav .ask-academic-timeline{border-left:2px solid #8b5cf688;padding-left:9px;margin-left:3px}
+#ask-sourav .ask-academic-timeline .ask-answer-card{position:relative}
+#ask-sourav .ask-academic-timeline .ask-answer-card:before{content:"";position:absolute;left:-15px;top:20px;width:8px;height:8px;border-radius:50%;background:#8b5cf6;border:2px solid var(--chat-surface)}
+#ask-sourav .ask-premium-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+#ask-sourav .ask-premium-actions button,#ask-sourav .ask-followups button,#ask-sourav .ask-device-panel button{min-height:40px;border:1px solid var(--chat-edge);border-radius:8px;padding:6px 9px;background:var(--chat-control);color:var(--chat-ink);font:600 12px/1.4 system-ui;cursor:pointer;white-space:normal}
+#ask-sourav .ask-premium-actions button[hidden]{display:none!important}
+#ask-sourav .ask-premium-actions button[aria-pressed=true]{background:#14532d;color:#f0fdf4;border-color:#86efac}
+#ask-sourav .ask-followups{display:grid;gap:6px;margin-top:10px}
+#ask-sourav .ask-followups>strong{font-size:12px;color:var(--chat-muted)}
+#ask-sourav .ask-followups button{text-align:left;overflow-wrap:anywhere}
+#ask-sourav .ask-device-panel{display:grid;gap:8px;padding:10px;border:1px solid var(--chat-edge);border-radius:10px;background:var(--chat-surface);color:var(--chat-ink)}
+#ask-sourav .ask-device-panel[hidden],#ask-sourav .ask-network-badge[hidden]{display:none!important}
+#ask-sourav .ask-device-panel p{margin:0;font-size:12px;overflow-wrap:anywhere}
+#ask-sourav .ask-network-badge{display:block;color:#fde68a;font-size:10px;background:#78350f;border-radius:5px;padding:2px 5px}
+@media(max-width:600px){#ask-sourav .ask-premium-actions button,#ask-sourav .ask-followups button,#ask-sourav .ask-device-panel button{min-height:44px}#ask-sourav .ask-window-actions{flex-wrap:wrap;max-width:96px}#ask-sourav .ask-history-sidebar{max-height:100%}}
