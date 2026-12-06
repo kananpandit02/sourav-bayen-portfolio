@@ -683,3 +683,16 @@ body:has(#ask-sourav .ask-panel:not([hidden])) .sb-ann-toast{display:none}
 @media(max-width:760px){.sb-ann-bar{gap:6px;padding:6px 8px}.sb-ann-mark{font-size:0;padding:5px 7px}.sb-ann-summary .sb-ann-line strong,.sb-ann-summary .sb-ann-line .sb-ann-message{font-size:12px}.sb-ann-line{gap:10px;padding-right:30px}.sb-ann-bar .sb-ann-link{max-width:80px;white-space:normal;line-height:1.1}.sb-ann-pause,.sb-ann-bar .sb-ann-close{width:26px;height:28px}}
 @media(prefers-reduced-motion:reduce){.sb-ann-track{animation:none;width:auto}.sb-ann-line{white-space:normal;flex-wrap:wrap;padding:0;gap:5px}.sb-ann-line[aria-hidden="true"],.sb-ann-pause{display:none}.sb-ann-summary{mask-image:none}}
 @media print{.sb-ann-bar{display:none!important}}
+
+
+/* Academy cinematic navigation motion */
+nav.aurora-nav .links a.sba-nav-link{background:linear-gradient(115deg,#20204c,#452663 55%,#242b56) padding-box,linear-gradient(110deg,#67e8f9,#818cf8,#e879f9,#f5ce83,#67e8f9) border-box;background-size:100% 100%,300% 100%;animation:sba-nav-aura 5s ease-in-out infinite;box-shadow:0 0 12px #a78bfa45;transition:box-shadow .25s ease,transform .25s ease}
+nav.aurora-nav .links a.sba-nav-link:before{background:linear-gradient(112deg,transparent 30%,#ffffff30 48%,transparent 68%);animation:sba-nav-sweep 4.8s ease-in-out infinite}
+nav.aurora-nav .links a.sba-nav-link .aurora-nav-icon{animation:sba-nav-emblem 4.8s ease-in-out infinite}
+nav.aurora-nav .links a.sba-nav-link small{color:#ffe4a1;text-shadow:0 0 8px #f5ce8344}
+nav.aurora-nav .links a.sba-nav-link small:before{display:inline-block;animation:sba-nav-twinkle 4.8s ease-in-out infinite}
+nav.aurora-nav .links a.sba-nav-link:hover,nav.aurora-nav .links a.sba-nav-link:focus-visible{animation-play-state:paused;box-shadow:0 0 20px #a78bfa80,0 4px 14px #22d3ee24;transform:translateY(-1px)}
+@keyframes sba-nav-aura{0%,100%{background-position:0 0,0% 50%;box-shadow:0 0 9px #818cf840}50%{background-position:0 0,100% 50%;box-shadow:0 0 16px #a78bfa70}}
+@keyframes sba-nav-emblem{0%,100%{transform:translateY(0);box-shadow:0 2px 8px #a78bfa44}45%{transform:translateY(-1px);box-shadow:0 3px 11px #67e8f966}60%{transform:translateY(0)}}
+@keyframes sba-nav-twinkle{0%,100%{opacity:.85}50%{opacity:1;text-shadow:0 0 7px #f5ce8390}}
+@media(prefers-reduced-motion:reduce){nav.aurora-nav .links a.sba-nav-link,nav.aurora-nav .links a.sba-nav-link:before,nav.aurora-nav .links a.sba-nav-link .aurora-nav-icon,nav.aurora-nav .links a.sba-nav-link small:before{animation:none!important;transition:none!important}}
