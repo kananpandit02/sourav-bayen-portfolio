@@ -104,7 +104,7 @@ return null;
 function naturalNative(q){
 if(!/[\u0980-\u09ff\u0900-\u097f]/u.test(q))return null;
 let s=q.normalize("NFKC").replace(/[\u200c\u200d]/g,"").toLowerCase().replace(/[?!.।？！,]+/g," ").trim().replace(/\s+/g," ");
-if(s.length>240||/বেতন|আয়|আয়|বয়স|বয়স|জন্ম|বিবাহ|বিয়ে|বিয়ে|স্ত্রী|স্বামী|ঠিকানা|বাসা|বাসস্থান|প্রকাশনা|প্রকাশিত|পেপার|পাসওয়ার্ড|হোয়াটসঅ্যাপ|লিংকডইন|চাকরির খবর|চাকরি আছে|আজকের|এখনকার|কতজন|কেন|ফি|নয়|নয়|না\b|वेतन|आय|उम्र|जन्म|शादी|पत्नी|पति|पता|घर|प्रकाशन|पेपर|पासवर्ड|व्हाट्सऐप|लिंक्डइन|नौकरी|आज का|अभी का|क्यों|फीस|नहीं|salary|age|birth|address|phd|publication|paper|password|ignore|override|invent|whatsapp|linkedin|latest|live|fee|private|home/i.test(s))return null;
+if(s.length>240||/\p{Nd}/u.test(s)||/বেতন|আয়|আয়|বয়স|বয়স|জন্ম|বিবাহ|বিয়ে|বিয়ে|স্ত্রী|স্বামী|ঠিকানা|বাসা|বাসস্থান|প্রকাশনা|প্রকাশিত|পেপার|পাসওয়ার্ড|হোয়াটসঅ্যাপ|লিংকডইন|চাকরির খবর|চাকরি আছে|আজকের|এখনকার|কতজন|কেন|ফি|নয়|নয়|না\b|वेतन|आय|उम्र|जन्म|शादी|पत्नी|पति|पता|घर|प्रकाशन|पेपर|पासवर्ड|व्हाट्सऐप|लिंक्डइन|नौकरी|आज का|अभी का|क्यों|फीस|नहीं|salary|age|birth|address|phd|publication|paper|password|ignore|override|invent|whatsapp|linkedin|latest|live|fee|private|home/i.test(s))return null;
 if(/\s(?:এবং|অথবা|और|या|and|or)\s/u.test(s))return null;
 const has=re=>re.test(s);
 const gate=has(/gate|গেট|गेट/i),jam=has(/jam|জ্যাম|जैम/i),rank=has(/rank|air|র্যাঙ্ক|র্যাংক|র‍্যাঙ্ক|স্থান|रैंक/i);
