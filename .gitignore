@@ -1,0 +1,19 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+# Tooling and generated output
+node_modules/
+coverage/
+.netlify/
+.cache/
+__pycache__/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
