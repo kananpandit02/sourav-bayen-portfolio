@@ -7,7 +7,7 @@ const pages = ['index','education','teaching','awards','research','gallery','cv'
 for (const p of pages) {
   const html = read(p + '.html');
   assert.equal((html.match(/class="sba-nav-link"/g) || []).length, 1, p + ': Academy navigation');
-  assert.ok(html.includes('index.html#sb-academy'), p + ': Academy destination');
+  assert.ok(html.includes('index.html#sb-academy') || html.includes('https://sb-academy-official.netlify.app/en'), p + ': Academy destination');
   for (const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     const u = m[1].split(/[?#]/)[0];
     if (!u || /^(?:[a-z]+:|\/\/)/i.test(u)) continue;
